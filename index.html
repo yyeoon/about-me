@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>yeon | NOW BOARDING</title>
+<meta name="description" content="디자이너 yeon의 자기소개 사이트">
+<meta name="theme-color" content="#0b0709">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400&family=Jost:wght@400;500&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+  /* 색을 바꾸고 싶으면 아래 값만 고치면 돼요 */
+  :root {
+    --black: #0b0709;
+    --panel: #1a1015;
+    --line: #3d2430;
+    --pink: #ff1a88;
+    --text: #fff3f8;
+    --soft: #d3b3c1;
+    --edge: clamp(20px, 5vw, 72px);
+    --title: "Unbounded", "Jost", sans-serif;
+    --wide: "Jost", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    --body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--black);
+    color: var(--text);
+    font-family: var(--body);
+    font-size: 16px;
+    line-height: 1.7;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+  ul, ol { list-style: none; padding: 0; }
+  ::selection { background: var(--pink); color: var(--black); }
+
+  /* 첫 화면 */
+  .hero {
+    position: sticky;
+    top: 0;
+    touch-action: pan-y;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: hidden;
+    padding: clamp(48px, 10vh, 110px) var(--edge) 150px;
+  }
+  .hero h1 {
+    font-family: var(--title);
+    font-weight: 400;
+    font-size: min(32vw, 50vh);
+    line-height: 1;
+    letter-spacing: -.04em;
+    color: var(--pink);
+  }
+  .hero p {
+    font-family: var(--title);
+    font-weight: 400;
+    font-size: clamp(20px, 3.4vw, 50px);
+    line-height: 1.1;
+    letter-spacing: -.04em;
+    margin-top: clamp(16px, 3vh, 32px);
+    text-align: center;
+  }
+  .hero h1, .hero p { position: relative; z-index: 1; }
+  /* 공항 안내판: 글자판이 한 칸씩 넘어가요 */
+  .hero .flaps { display: flex; gap: .09em; font-size: clamp(24px, 3vw, 48px); letter-spacing: 0; }
+  .flaps span {
+    position: relative;
+    width: 1.36em; height: 1.8em;
+    display: grid;
+    place-items: center;
+    border-radius: .14em;
+    background: linear-gradient(#35202b 50%, #22141b 50%);
+  }
+  .flaps span::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(11, 7, 9, .6); }
+  .earth { position: absolute; left: 50%; top: 56%; width: max(118vw, 640px); transform: translateX(-50%) rotate(-12deg); fill: none; stroke: #55253b; }
+  .earth * { vector-effect: non-scaling-stroke; }
+  .route {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .sky { position: fixed; z-index: 4; pointer-events: none; transition: opacity .3s; }
+  .sky.away { opacity: 0; }
+  .plane-shape { transition: transform .4s, fill .2s; }
+  #route { transition: opacity .5s; }
+  .hero.free #route { opacity: 0; }
+  .flight {
+    position: absolute;
+    z-index: 1;
+    left: var(--edge); right: var(--edge); bottom: 28px;
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--wide);
+    font-weight: 500;
+    font-size: clamp(13px, 1.2vw, 17px);
+    line-height: 1.3;
+    color: var(--soft);
+    opacity: 0;
+    transition: opacity .5s;
+  }
+  .flight b { font-weight: 500; color: var(--text); margin-left: .4em; }
+  .flight #heading { display: inline-block; min-width: 2.2em; font-variant-numeric: tabular-nums; }
+  .hero.free .flight { opacity: 1; }
+  .hero h1 span { display: inline-block; }
+  main, footer { position: relative; z-index: 3; background: var(--black); }
+  #route, #trail, #trail-dark { stroke: var(--pink); stroke-width: 3; stroke-dasharray: 11 9; }
+  #trail-dark { stroke: var(--black); }
+  .plane-shape { fill: var(--text); }
+
+  /* 상단 바: 아래로 내려가면 배경이 생겨요 */
+  .bar {
+    position: fixed;
+    z-index: 5;
+    top: 0; left: 0; right: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px var(--edge);
+    border-bottom: 1px solid transparent;
+    pointer-events: none;
+    transition: background .3s, border-color .3s;
+  }
+  .bar.on { background: var(--black); border-color: var(--line); pointer-events: auto; }
+  .bar a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    font-family: var(--title);
+    font-size: 14px;
+    letter-spacing: -.02em;
+    color: var(--text);
+    text-decoration: none;
+    pointer-events: auto;
+  }
+  .bar .logo { font-size: 24px; letter-spacing: -.04em; color: var(--pink); }
+  .menu { display: flex; gap: clamp(20px, 2.6vw, 36px); }
+  .bar a:hover { color: var(--pink); }
+  .bar a:focus-visible { outline: 2px solid var(--pink); outline-offset: 4px; }
+  /* 공통 영역 */
+  section { padding: clamp(72px, 11vw, 150px) var(--edge) 0; }
+  .inner { max-width: 1180px; margin: 0 auto; }
+  h2 {
+    font-weight: 900;
+    font-size: clamp(23px, 2.7vw, 36px);
+    line-height: 1.2;
+    letter-spacing: -.03em;
+    margin-bottom: clamp(24px, 3.4vw, 44px);
+  }
+
+  /* 탑승권 */
+  .pass {
+    display: grid;
+    grid-template-columns: 1fr 270px;
+    color: var(--black);
+    position: relative;
+    --tear: translate(20px, 7px) rotate(3.5deg);
+    --pull: rotate(1.8deg);
+    --snap: translate(30px, 2px) rotate(6.5deg);
+  }
+  /* 절취선: 두 조각의 맞닿는 가장자리에 작은 구멍과 반달 홈을 뚫어요 */
+  .pass-main, .stub {
+    background: var(--pink);
+    -webkit-mask:
+      radial-gradient(circle at var(--cut) 50%, transparent 3.5px, #000 4px) 0 0 / 100% 14px no-repeat round,
+      radial-gradient(circle at var(--cut) 0, transparent 16px, #000 16.5px) -1px -1px / calc(100% + 2px) calc(100% + 2px) no-repeat,
+      radial-gradient(circle at var(--cut) 100%, transparent 16px, #000 16.5px) -1px -1px / calc(100% + 2px) calc(100% + 2px) no-repeat;
+    -webkit-mask-composite: source-in;
+    mask:
+      radial-gradient(circle at var(--cut) 50%, transparent 3.5px, #000 4px) 0 0 / 100% 14px no-repeat round,
+      radial-gradient(circle at var(--cut) 0, transparent 16px, #000 16.5px) -1px -1px / calc(100% + 2px) calc(100% + 2px) no-repeat,
+      radial-gradient(circle at var(--cut) 100%, transparent 16px, #000 16.5px) -1px -1px / calc(100% + 2px) calc(100% + 2px) no-repeat;
+    mask-composite: intersect;
+  }
+  .pass-main { --cut: 100%; padding: clamp(24px, 3.6vw, 48px); border-radius: 22px 0 0 22px; }
+  /* 탑승권 끊기: 살짝 당겨지다가 똑 떨어져요 */
+  .stub { transform-origin: 0 100%; transition: transform .5s cubic-bezier(.3, 1.5, .5, 1); cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+  .stub:focus-visible { outline: 3px solid var(--black); outline-offset: -10px; }
+  @media (hover: hover) { .pass:not(.torn) .stub:hover { transform: rotate(1deg); } }
+  .torn .stub { transform: var(--tear); }
+  .torn.tap .stub { animation: tear .95s; }
+  .torn.tap .pass-main { animation: recoil .95s; }
+  .held .stub { transition: transform .06s; cursor: grabbing; }
+  .crumb { position: absolute; z-index: 2; width: 7px; height: 5px; background: var(--pink); pointer-events: none; }
+  .hint { margin-top: 26px; color: var(--soft); font-size: 14px; text-align: right; }
+  @keyframes tear {
+    0% { transform: none; animation-timing-function: ease-out; }
+    30% { transform: var(--pull); animation-timing-function: ease-in-out; }
+    50% { transform: var(--pull); animation-timing-function: cubic-bezier(.1, .8, .3, 1); }
+    68% { transform: var(--snap); animation-timing-function: ease-in-out; }
+    100% { transform: var(--tear); }
+  }
+  @keyframes recoil { 0%, 50%, 100% { transform: none; } 60% { transform: translate(var(--back, -5px, 0)); } }
+  .stops { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(18px, 2.6vw, 36px); }
+  .stops h3 {
+    font-weight: 900;
+    font-size: clamp(24px, 2.8vw, 38px);
+    line-height: 1.1;
+    letter-spacing: -.04em;
+  }
+  .track { display: flex; align-items: center; height: 14px; margin: 18px 0; }
+  .track::before {
+    content: "";
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: var(--black);
+    flex: none;
+  }
+  .track::after {
+    content: "";
+    flex: 1;
+    border-top: 3px dashed var(--black);
+    margin: 0 calc(-1 * clamp(18px, 2.6vw, 36px)) 0 8px;
+  }
+  .stops li:last-child .track::after { display: none; }
+  .stops p { font-weight: 500; line-height: 1.65; }
+  .stub {
+    --cut: 0%;
+    margin-left: -1px;
+    border-radius: 0 22px 22px 0;
+    padding: clamp(24px, 3vw, 40px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .stub p { font-weight: 700; line-height: 1.3; }
+  .stub strong {
+    display: block;
+    font-family: var(--title);
+    font-weight: 400;
+    font-size: 56px;
+    line-height: 1.2;
+    letter-spacing: -.04em;
+  }
+  .barcode {
+    height: 62px;
+    background: repeating-linear-gradient(90deg,
+      var(--black) 0 3px, transparent 3px 6px,
+      var(--black) 6px 7px, transparent 7px 11px,
+      var(--black) 11px 16px, transparent 16px 18px,
+      var(--black) 18px 20px, transparent 20px 25px);
+  }
+
+  /* 작업: 한 장씩 넘기는 여권 */
+  .desk { --w: max(150px, min(400px, 43vw, (100svh - 320px) * .72)); }
+  .book {
+    --paper: #ffe6f1;
+    position: relative;
+    width: calc(var(--w) * 2);
+    height: calc(var(--w) * 1.39);
+    margin: 0 auto;
+    perspective: 2200px;
+    color: var(--black);
+    cursor: pointer;
+    touch-action: pan-y;
+    user-select: none;
+    transition: transform .9s cubic-bezier(.45, .05, .25, 1);
+  }
+  .book.closed { transform: translateX(-25%); }
+  .base, .leaf { position: absolute; left: 50%; top: 0; width: 50%; height: 100%; }
+  .base { background: var(--pink); border-radius: 0 18px 18px 0; }
+  .closed .base { clip-path: inset(4px round 14px); }
+  .leaf { transform-style: preserve-3d; transform-origin: 0 50%; transition: transform .9s cubic-bezier(.45, .05, .25, 1); }
+  .leaf.turned { transform: rotateY(-180deg); }
+  .leaf.snap { transition: none; }
+  .leaf.skip { visibility: hidden; }
+  .page {
+    position: absolute;
+    inset: 8px 8px 8px 0;
+    display: flex;
+    flex-direction: column;
+    padding: clamp(10px, 1.7vw, 24px);
+    overflow: hidden;
+    backface-visibility: hidden;
+    border-radius: 0 11px 11px 0;
+    background:
+      linear-gradient(to right, rgba(11, 7, 9, .24), transparent 14%),
+      repeating-radial-gradient(circle at 50% 115%, transparent 0 9px, rgba(255, 26, 136, .12) 9px 10px),
+      var(--paper);
+  }
+  .page.back {
+    transform: rotateY(180deg);
+    border-radius: 11px 0 0 11px;
+    background:
+      linear-gradient(to left, rgba(11, 7, 9, .24), transparent 14%),
+      repeating-radial-gradient(circle at 50% 115%, transparent 0 9px, rgba(255, 26, 136, .12) 9px 10px),
+      var(--paper);
+  }
+  .first .back { inset: 0; border: 8px solid var(--pink); border-right: 0; border-radius: 18px 0 0 18px; }
+  .page.cover {
+    inset: 0;
+    border-radius: 4px 18px 18px 4px;
+    background:
+      linear-gradient(125deg, rgba(255, 255, 255, .2), transparent 42%, rgba(11, 7, 9, .2)),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='l' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeDiffuseLighting lighting-color='%23fff' surfaceScale='.2'%3E%3CfeDistantLight azimuth='235' elevation='30'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23l)'/%3E%3C/svg%3E"),
+      var(--pink);
+    background-blend-mode: normal, hard-light, normal;
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, .4), inset -1px -2px 2px rgba(11, 7, 9, .35),
+      2px 2px 0 -1px #fbdce9, 3px 3px 0 -1px #cf9db4, 4px 4px 0 -1px #fbdce9, 5px 5px 0 -1px #cf9db4, 7px 7px 0 -1px #a80f5a;
+    color: var(--black);
+    font-family: var(--title);
+  }
+  .cover strong {
+    position: absolute;
+    left: 14%; bottom: 5%;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-weight: 400;
+    font-size: calc(var(--w) * .14);
+    line-height: 1;
+    letter-spacing: -.03em;
+  }
+  .cover em { position: absolute; right: 8%; bottom: 5%; font-style: normal; font-size: calc(var(--w) * .06); text-align: right; line-height: 1.2; letter-spacing: -.04em; }
+  .cover svg { position: absolute; right: 7%; top: 5%; width: 25%; fill: currentColor; }
+  .cover em::after { content: "NOW BOARDING"; display: block; margin-top: .3em; font-size: .56em; letter-spacing: .02em; }
+  /* 표지 바탕의 지구본 */
+  .page.cover { overflow: hidden; }
+  .cover .globe { left: 36%; right: auto; top: 31%; width: 104%; fill: none; stroke: #7d0a41; stroke-width: .9; opacity: .5; filter: drop-shadow(0 1px 0 rgba(255, 196, 222, .45)); transform: rotate(-16deg); }
+  /* 가죽에 눌러 찍은 글자: 안쪽에 부드러운 그림자가 져요 */
+  .cover em, .cover svg { filter: url(#press); }
+  .cover strong { filter: url(#press-turned); }
+  /* 넘어가는 동안 종이에 지는 그림자 */
+  .page::after { content: ""; position: absolute; inset: 0; background: var(--black); opacity: 0; pointer-events: none; }
+  .moving .page::after { animation: shade .9s ease-in-out; }
+  @keyframes shade { 50% { opacity: .38; } }
+  .shot {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: #f9c3dc;
+    border-radius: 6px;
+  }
+  .shot img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: cover; }
+  .shot svg { width: 34%; fill: var(--paper); transform: rotate(-35deg); }
+  .name { padding: clamp(10px, 1.2vw, 18px) 0 clamp(8px, 1vw, 14px); }
+  .name b, .name span { display: block; line-height: 1.4; }
+  .name b { font-weight: 700; font-size: clamp(14px, 1.4vw, 19px); }
+  .name span { max-width: 62%; word-break: keep-all; text-wrap: balance; color: #7a1f4c; font-size: 14px; font-weight: 500; }
+  .name .about { margin-top: 2px; font-size: 13px; font-weight: 400; }
+  .code {
+    padding-top: 8px;
+    border-top: 1px solid rgba(11, 7, 9, .25);
+    font: 12px/1.3 Consolas, "Courier New", monospace;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .stamp {
+    position: absolute;
+    right: 6%;
+    bottom: 9%;
+    width: 33%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    transform: rotate(var(--turn));
+    opacity: 0;
+  }
+  .stamp text { fill: currentColor; stroke: none; font-family: var(--title); font-size: 13px; letter-spacing: -.02em; text-anchor: middle; }
+  .end { align-items: center; justify-content: center; }
+  .end svg { width: 34%; fill: rgba(255, 26, 136, .2); }
+  .stamp .kind { font-size: 8.5px; letter-spacing: 0; }
+  .stamp .big { font-size: 15px; }
+  .stamp .light { fill: var(--paper); }
+  .stamp .thick { stroke-width: 4.5; stroke-linejoin: round; }
+  .stamp .solid { fill: currentColor; stroke: none; }
+  .now .stamp { opacity: .92; animation: press .3s .75s cubic-bezier(.3, 1.5, .6, 1) backwards; }
+  @keyframes press { from { opacity: 0; transform: rotate(var(--turn)) scale(2.3); } }
+  @media (hover: hover) { .leaf.next:not(.moving):hover { transform: rotateY(-13deg); } }
+
+  .pager { display: flex; align-items: center; justify-content: center; gap: clamp(10px, 2vw, 28px); margin-top: clamp(20px, 2.4vw, 32px); }
+  .pager button { min-height: 44px; border: 0; background: none; color: var(--soft); font: 500 15px/1.4 var(--body); cursor: pointer; }
+  .pager button:hover { color: var(--text); }
+  .pager button:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
+  .pager .turn { flex: none; width: 44px; border-radius: 50%; background: var(--pink); }
+  .pager .turn:disabled { background: var(--line); cursor: default; }
+  .turn svg { display: block; width: 16px; height: 16px; margin: auto; fill: none; stroke: var(--black); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .index { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 clamp(4px, .8vw, 12px); }
+  .index button { padding: 0 6px; }
+  .index [aria-current] { color: var(--pink); font-weight: 700; }
+  @media (prefers-reduced-motion: reduce) {
+    .book, .leaf { transition: none; }
+    .moving .page::after, .now .stamp { animation: none; }
+  }
+  .note { color: var(--soft); margin-top: 18px; text-align: center; }
+
+  /* 도구 */
+  .pair { display: grid; grid-template-columns: 2fr 1fr; gap: clamp(64px, 6vw, 90px); }
+  .tools { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 72px); }
+  .tools h3 { color: var(--pink); font-weight: 700; font-size: 16px; margin-bottom: 10px; }
+  .tools li {
+    font-family: var(--wide);
+    font-weight: 500;
+    font-size: clamp(18px, 1.6vw, 22px);
+    line-height: 1.6;
+    letter-spacing: -.01em;
+  }
+
+  /* 쉬는 시간 */
+  .rest { display: grid; gap: 10px; }
+  .rest li { font-weight: 700; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.3; letter-spacing: -.01em; }
+
+  main { overflow-x: clip; padding-bottom: clamp(80px, 12vw, 160px); }
+  footer {
+    padding: clamp(30px, 5vw, 60px) var(--edge);
+    background: var(--pink);
+    color: var(--black);
+    font-family: var(--title);
+    font-weight: 400;
+    font-size: clamp(22px, 3.4vw, 46px);
+    text-wrap: balance;
+    line-height: 1.3;
+    letter-spacing: -.04em;
+    text-align: center;
+  }
+
+  .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px clamp(18px, 2.6vw, 36px); margin-top: 14px; }
+  footer a {
+    display: block;
+    padding: 10px 4px;
+    font-size: 16px;
+    letter-spacing: -.02em;
+    color: inherit;
+    text-underline-offset: 5px;
+  }
+  footer a:hover { text-decoration-thickness: 3px; }
+  footer a:focus-visible { outline: 2px solid var(--black); outline-offset: 2px; }
+
+  .sky.small .plane-shape { transform: scale(.55); }
+  .sky.on-page .plane-shape { fill: var(--pink); }
+
+  /* 휴대폰 화면 */
+  @media (max-width: 820px) {
+    body { font-size: 15px; }
+    .hero { min-height: 56vh; min-height: 56svh; }
+    .hero h1 { font-size: min(31vw, calc((100vw - 40px) * .345)); white-space: nowrap; }
+    .hero .flaps { font-size: clamp(12px, 3.5vw, 22px); }
+    .hint { margin-top: 46px; }
+    .sky:not(.small) .plane-shape { transform: scale(.75); }
+    .pass {
+      grid-template-columns: 1fr;
+      --tear: translate(3px, 16px) rotate(2deg);
+      --pull: rotate(1.4deg);
+      --snap: translate(4px, 26px) rotate(4deg);
+      --back: 0, -4px;
+    }
+    .pass-main, .stub {
+      -webkit-mask:
+        radial-gradient(circle at 50% var(--cut), transparent 3.5px, #000 4px) 0 0 / 14px 100% round no-repeat,
+        radial-gradient(circle at 0 var(--cut), transparent 16px, #000 16.5px) -1px -1px / calc(100% + 2px) calc(100% + 2px) no-repeat,
+        radial-gradient(circle at 100% var(--cut), transparent 16px, #000 16.5px) -1px -1px / calc(100% + 2px) calc(100% + 2px) no-repeat;
+      -webkit-mask-composite: source-in;
+      mask:
+        radial-gradient(circle at 50% var(--cut), transparent 3.5px, #000 4px) 0 0 / 14px 100% round no-repeat,
+        radial-gradient(circle at 0 var(--cut), transparent 16px, #000 16.5px) -1px -1px / calc(100% + 2px) calc(100% + 2px) no-repeat,
+        radial-gradient(circle at 100% var(--cut), transparent 16px, #000 16.5px) -1px -1px / calc(100% + 2px) calc(100% + 2px) no-repeat;
+      mask-composite: intersect;
+    }
+    .pass-main { border-radius: 22px 22px 0 0; }
+    .stops { grid-template-columns: 1fr; gap: 0; }
+    .stops li { position: relative; padding: 0 0 28px 34px; }
+    .stops li:last-child { padding-bottom: 0; }
+    .track { position: absolute; left: 0; top: 7px; bottom: -7px; height: auto; margin: 0; flex-direction: column; }
+    .track::after { border-top: 0; border-left: 3px dashed var(--black); margin: 6px 0; }
+    .stops h3 { margin-bottom: 6px; }
+    .stub { margin: -1px 0 0; border-radius: 0 0 22px 22px; transform-origin: 0 0; }
+    /* 여권: 좁은 화면에서는 위아래로 펼쳐요. 위는 정보, 아래는 이미지 */
+    .desk {
+      --w: min(440px, 100vw - 2 * var(--edge));
+      --h: max(var(--w) * .7, min(var(--w) * .86, (100svh - 210px) / 2));
+    }
+    .book { width: var(--w); height: calc(var(--h) * 2); perspective: 1500px; }
+    .book.closed { transform: translateY(-25%); }
+    .base, .leaf { left: 0; top: 50%; width: 100%; height: 50%; }
+    .base { border-radius: 0 0 18px 18px; }
+    .leaf { transform-origin: 50% 0; }
+    .leaf.turned { transform: rotateX(180deg); }
+    .leaf.next:not(.moving):hover { transform: none; }
+    .page {
+      inset: 0 8px 8px;
+      padding: 16px;
+      border-radius: 0 0 11px 11px;
+      background:
+        linear-gradient(rgba(11, 7, 9, .26), transparent 13%),
+        repeating-radial-gradient(circle at 50% 115%, transparent 0 9px, rgba(255, 26, 136, .12) 9px 10px),
+        var(--paper);
+    }
+    .page.back {
+      transform: rotateX(180deg);
+      border-radius: 11px 11px 0 0;
+      background:
+        linear-gradient(to top, rgba(11, 7, 9, .26), transparent 13%),
+        repeating-radial-gradient(circle at 50% 115%, transparent 0 9px, rgba(255, 26, 136, .12) 9px 10px),
+        var(--paper);
+    }
+    .first .back { inset: 0; border: 8px solid var(--pink); border-bottom: 0; border-radius: 18px 18px 0 0; }
+    .page.cover { border-radius: 4px 4px 18px 18px; }
+    /* 가로 표지: 실제 여권처럼 글자, 문양, 이름을 가운데로 맞춰요 */
+    .cover strong { left: 0; right: 0; top: 15%; bottom: auto; writing-mode: horizontal-tb; transform: none; filter: url(#press); font-size: calc(var(--w) * .082); text-align: center; }
+    .cover svg { left: 43.5%; right: auto; top: calc(51% - var(--w) * .065); width: 13%; transform: none; }
+    .cover .globe { left: -8%; top: 36%; width: 116%; transform: rotate(-16deg); }
+    .cover em { left: 0; right: 0; bottom: 11%; font-size: calc(var(--w) * .042); text-align: center; }
+    .name { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 0 14px; }
+    .name b { font-size: 21px; }
+    .name span { font-size: 15px; }
+    .name b::before, .name span::before { display: block; margin-bottom: 1px; font-size: 12px; font-weight: 500; line-height: 1.4; color: #7a1f4c; }
+    .name b::before { content: "작업명"; }
+    .name span { margin-top: 10px; color: var(--black); }
+    .name span::before { content: "종류"; }
+    .name .about { margin-top: 10px; font-size: 14px; }
+    .name .about::before { content: "설명"; }
+    .code { margin-bottom: 12px; }
+    .code::after { content: attr(data-line); display: block; }
+    .turn svg { transform: rotate(90deg); }
+    .stamp { width: 23%; top: 8%; bottom: auto; }
+    /* 작업 목록: 한 줄로 두고 옆으로 밀어서 봐요 */
+    #work .inner { display: flex; flex-direction: column; }
+    #work h2 { order: -2; margin-bottom: 8px; }
+    .note { order: -1; margin: 0 0 24px; text-align: left; }
+    .pager { flex-wrap: wrap; gap: 20px 16px; }
+    .index {
+      order: 1; flex: 0 0 calc(100% + 2 * var(--edge)); margin: 0 calc(-1 * var(--edge)); padding: 0 var(--edge);
+      position: relative; flex-wrap: nowrap; justify-content: safe center; gap: 0 6px;
+      overflow-x: auto; scrollbar-width: none;
+      -webkit-mask: linear-gradient(90deg, transparent, #000 36px calc(100% - 36px), transparent);
+      mask: linear-gradient(90deg, transparent, #000 36px calc(100% - 36px), transparent);
+    }
+    .index::-webkit-scrollbar { display: none; }
+    .index li { flex: none; }
+    .index button { padding: 0 8px; white-space: nowrap; }
+    .tools { grid-template-columns: 1fr; }
+    .pair { grid-template-columns: 1fr; }
+  }
+  /* 폰: 화살표 동그라미는 30px로 작게, 누르는 영역은 44px 그대로 */
+  @media (max-width: 500px) {
+    .pager { gap: 10px 2px; margin-top: 14px; }
+    .pager .turn, .pager .turn:disabled { padding: 0; border: 7px solid transparent; background-clip: padding-box; }
+    .turn svg { width: 12px; height: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="bar" aria-label="상단 메뉴">
+  <a class="logo" href="#top" aria-label="yeon, 첫 화면으로">yeon</a>
+  <div class="menu" lang="en">
+    <a href="#about">About me</a>
+    <a href="#work">Work</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <h1>yeon</h1>
+  <p class="flaps" role="img" aria-label="NOW BOARDING">NOW BOARDING</p>
+  <svg class="earth" viewBox="-100 -100 200 200" aria-hidden="true"><circle r="99"/><ellipse rx="82" ry="99"/><ellipse rx="52" ry="99"/><ellipse rx="18" ry="99"/><path d="M-99 0H99M-93.300-33H93.300M-74-66H74M-45-88H45"/></svg>
+  <div class="flight" lang="en" aria-hidden="true">
+    <span>FLIGHT<b>YEON</b></span>
+    <span>GATE<b>01</b></span>
+    <span>HEADING<b id="heading">000°</b></span>
+  </div>
+  <svg class="route" aria-hidden="true">
+    <path id="route" fill="none"/>
+  </svg>
+</header>
+
+<!-- 도장 잉크 느낌: 가장자리가 번지고 군데군데 덜 찍혀요 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="arc-top" d="M19 60A41 41 0 0 1 101 60"/>
+    <path id="arc-bottom" d="M12 60A48 48 0 0 0 108 60"/>
+    <filter id="ink" x="-6%" y="-6%" width="112%" height="112%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".11" numOctaves="2" seed="4" result="wave"/>
+      <feDisplacementMap in="SourceGraphic" in2="wave" scale="2.6" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="2" seed="9"/>
+      <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -6 0 0 0 4.6" result="grain"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="21"/>
+      <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -3 0 0 0 2.45" result="fade"/>
+      <feComposite in="rough" in2="grain" operator="in" result="speckled"/>
+      <feComposite in="speckled" in2="fade" operator="in"/>
+    </filter>
+    <filter id="press" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+      <feFlood flood-color="#2c0819" flood-opacity=".95"/><feComposite in2="SourceAlpha" operator="in" result="floor"/>
+      <feFlood flood-color="#000"/><feComposite in2="SourceAlpha" operator="out"/><feOffset dx="1.3" dy="1.7"/><feGaussianBlur stdDeviation="1.3"/><feComposite in2="SourceAlpha" operator="in" result="shade"/>
+      <feFlood flood-color="#ffc4de" flood-opacity=".3"/><feComposite in2="SourceAlpha" operator="in"/><feOffset dx="0.9" dy="1.2"/><feGaussianBlur stdDeviation=".9" result="light"/>
+      <feFlood flood-color="#5a0030" flood-opacity=".35"/><feComposite in2="SourceAlpha" operator="in"/><feOffset dx="-0.7" dy="-0.9"/><feGaussianBlur stdDeviation="1.1" result="slope"/>
+      <feMerge><feMergeNode in="slope"/><feMergeNode in="light"/><feMergeNode in="floor"/><feMergeNode in="shade"/></feMerge>
+    </filter>
+    <filter id="press-turned" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+      <feFlood flood-color="#2c0819" flood-opacity=".95"/><feComposite in2="SourceAlpha" operator="in" result="floor"/>
+      <feFlood flood-color="#000"/><feComposite in2="SourceAlpha" operator="out"/><feOffset dx="-1.3" dy="-1.7"/><feGaussianBlur stdDeviation="1.3"/><feComposite in2="SourceAlpha" operator="in" result="shade"/>
+      <feFlood flood-color="#ffc4de" flood-opacity=".3"/><feComposite in2="SourceAlpha" operator="in"/><feOffset dx="-0.9" dy="-1.2"/><feGaussianBlur stdDeviation=".9" result="light"/>
+      <feFlood flood-color="#5a0030" flood-opacity=".35"/><feComposite in2="SourceAlpha" operator="in"/><feOffset dx="0.7" dy="0.9"/><feGaussianBlur stdDeviation="1.1" result="slope"/>
+      <feMerge><feMergeNode in="slope"/><feMergeNode in="light"/><feMergeNode in="floor"/><feMergeNode in="shade"/></feMerge>
+    </filter>
+  </defs>
+</svg>
+
+  <svg class="route sky" aria-hidden="true">
+    <clipPath id="on-pink"><path clip-rule="evenodd"/></clipPath>
+    <path id="trail" fill="none"/>
+    <path id="trail-dark" fill="none" clip-path="url(#on-pink)"/>
+    <g id="plane">
+      <g class="plane-shape"><g id="plane-icon">
+        <path d="M36 0 C36 -4 29 -6 22 -6 H-26 C-33 -4 -33 4 -26 6 H22 C29 6 36 4 36 0 Z"/>
+        <path d="M12 -4 L-9 -35 H-18 L-9 -4 Z"/>
+        <path d="M12 4 L-9 35 H-18 L-9 4 Z"/>
+        <path d="M-20 -3 L-32 -16 H-38 L-32 -3 Z"/>
+        <path d="M-20 3 L-32 16 H-38 L-32 3 Z"/>
+        <rect x="-3" y="-21" width="12" height="6" rx="3"/>
+        <rect x="-3" y="15" width="12" height="6" rx="3"/>
+      </g></g>
+    </g>
+  </svg>
+
+<main>
+  <section id="about">
+    <div class="inner">
+      <h2>디자인 탑승 과정</h2>
+      <div class="pass">
+        <ol class="stops pass-main">
+          <li>
+            <h3>관찰</h3>
+            <div class="track"></div>
+            <p>일상을 관찰해 해결할 문제를 발견합니다.</p>
+          </li>
+          <li>
+            <h3>공감</h3>
+            <div class="track"></div>
+            <p>사용자의 관점에서 문제의 원인을 파악합니다.</p>
+          </li>
+          <li>
+            <h3>실행</h3>
+            <div class="track"></div>
+            <p>아이디어를 직접 구현하고 결과를 검증합니다.</p>
+          </li>
+        </ol>
+        <div class="stub" role="button" tabindex="0" aria-label="디자이너 yeon 탑승권 조각 뜯기" aria-pressed="false">
+          <p>디자이너 <strong>yeon</strong></p>
+          <div class="barcode" aria-hidden="true"></div>
+        </div>
+      </div>
+      <p class="hint">티켓 조각을 잡고 당겨 보세요</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="inner pair">
+      <div>
+        <h2>가방에 챙긴 도구</h2>
+        <div class="tools">
+          <div>
+            <h3>2D</h3>
+            <ul><li>Illustrator</li><li>Photoshop</li><li>Figma</li></ul>
+          </div>
+          <div>
+            <h3>3D</h3>
+            <ul><li>Blender</li><li>Adobe Dimension</li><li>NX</li><li>KeyShot</li></ul>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h2>잠시 쉬어 가는 시간</h2>
+        <ul class="rest">
+          <li>게임하기</li>
+          <li>애니메이션 보기</li>
+          <li>노래 듣기</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="inner">
+      <h2>지금까지 출발한 작업</h2>
+      <div class="desk">
+      <div class="book closed">
+        <div class="base"></div>
+        <div class="leaf first">
+          <div class="page front cover">
+            <svg class="globe" viewBox="-100 -100 200 200" aria-hidden="true"><circle r="96"/><ellipse rx="70" ry="96"/><ellipse rx="36" ry="96"/><path d="M0-96V96M-96 0H96M-88-38H88M-88 38H88M-62-73H62M-62 73H62"/></svg>
+            <strong>PASSPORT</strong>
+            <svg viewBox="-36 -36 72 72" aria-hidden="true"><use href="#plane-icon" transform="rotate(-45)"/></svg>
+            <em>yeon</em>
+          </div>
+          <div class="page back">
+            <div class="shot"><img src="images/bape.jpg" width="1400" height="933" alt="자동차 앞 유리에 놓인 BAPE 포스터" style="object-position: 38% 50%" draggable="false" decoding="async"></div>
+            <div class="name"><b>BAPE</b><span>포스터</span></div>
+            <div class="code" aria-hidden="true">P&lt;YEON&lt;&lt;POSTER&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</div>
+            <svg class="stamp" viewBox="0 0 120 120" aria-hidden="true" style="--turn: -14deg; color: #c4005f"><g filter="url(#ink)"><circle cx="60" cy="60" r="55" class="thick"/><text class="kind"><textPath href="#arc-top" startOffset="50%">POSTER</textPath></text><text class="kind"><textPath href="#arc-bottom" startOffset="50%">YEON</textPath></text><use href="#plane-icon" transform="translate(60 36) rotate(-35) scale(.32)" fill="currentColor" stroke="none"/><path class="solid" d="m60 77 2 4.2 4.6.6-3.4 3.2.9 4.6-4.1-2.3-4.1 2.3.9-4.6-3.4-3.2 4.6-.6Z"/><path class="solid" d="M3 48H117V72H3Z"/><text x="60" y="65" class="light">DEPARTED</text></g></svg>
+          </div>
+        </div>
+        <div class="leaf">
+          <div class="page front">
+            <div class="shot"><img src="images/daejeon-bread-festival.jpg" width="1400" height="933" alt="건물 앞에 걸린 대전 빵축제 포스터" style="object-position: 90% 50%" draggable="false" decoding="async"></div>
+            <div class="name"><b>대전 빵축제</b><span>포스터</span></div>
+            <div class="code" aria-hidden="true">P&lt;YEON&lt;&lt;POSTER&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</div>
+            <svg class="stamp" viewBox="0 0 120 120" aria-hidden="true" style="--turn: 9deg; color: #0b0709"><g filter="url(#ink)"><path class="thick" d="M60 5 108 32V88L60 115 12 88V32Z"/><path d="M60 14 100 37V83L60 106 20 83V37Z"/><text x="60" y="42" class="kind">POSTER</text><use href="#plane-icon" transform="translate(60 88) rotate(-35) scale(.32)" fill="currentColor" stroke="none"/><path class="solid" d="M6 49H114V73H6Z"/><text x="60" y="66" class="light">BOARDED</text></g></svg>
+          </div>
+          <div class="page back">
+            <div class="shot"><img src="images/seoul-wine-expo.jpg" width="1400" height="980" alt="건물 벽면에 걸린 서울주류와인박람회 포스터" style="object-position: 50% 50%" draggable="false" decoding="async"></div>
+            <div class="name"><b>서울주류와인박람회</b><span>포스터</span></div>
+            <div class="code" aria-hidden="true">P&lt;YEON&lt;&lt;POSTER&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</div>
+            <svg class="stamp" viewBox="0 0 120 120" aria-hidden="true" style="--turn: -8deg; color: #5b2a86"><g filter="url(#ink)"><ellipse class="thick" cx="60" cy="60" rx="57" ry="40"/><ellipse cx="60" cy="60" rx="50" ry="33"/><text x="60" y="46" class="kind">POSTER</text><text x="60" y="65" class="big">CLEARED</text><use href="#plane-icon" transform="translate(60 79) rotate(-35) scale(.27)" fill="currentColor" stroke="none"/></g></svg>
+          </div>
+        </div>
+        <div class="leaf">
+          <div class="page front">
+            <div class="shot"><img src="images/morning-glory.jpg" width="1400" height="933" alt="모닝글로리 새 로고를 적용한 하늘색 매장" style="object-position: 18% 50%" draggable="false" decoding="async"></div>
+            <div class="name"><b>모닝글로리</b><span>리브랜딩</span></div>
+            <div class="code" aria-hidden="true">P&lt;YEON&lt;&lt;REBRANDING&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</div>
+            <svg class="stamp" viewBox="0 0 120 120" aria-hidden="true" style="--turn: 7deg; color: #c4005f"><g filter="url(#ink)"><path class="thick" d="M60 8 115 107H5Z"/><path d="M60 25 101 99H19Z"/><use href="#plane-icon" transform="translate(60 54) rotate(-35) scale(.29)" fill="currentColor" stroke="none"/><text x="60" y="86" style="font-size:17px">VISA</text><text x="60" y="95" class="kind" style="font-size:6.5px">REBRANDING</text></g></svg>
+          </div>
+          <div class="page back">
+            <div class="shot"><img src="images/joseon-palaces.jpg" width="1400" height="933" alt="손에 든 조선의 5대 궁궐 리플렛" style="object-position: 60% 50%" draggable="false" decoding="async"></div>
+            <div class="name"><b>조선의 5대 궁궐</b><span>리플렛</span></div>
+            <div class="code" aria-hidden="true">P&lt;YEON&lt;&lt;LEAFLET&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</div>
+            <svg class="stamp" viewBox="0 0 120 120" aria-hidden="true" style="--turn: -6deg; color: #0b0709"><g filter="url(#ink)"><path class="solid" d="M7 114V57A53 53 0 0 1 113 57V114Z"/><path stroke="#ffe6f1" d="M14 107V58A46 46 0 0 1 106 58V107Z"/><use href="#plane-icon" transform="translate(60 34) rotate(-35) scale(.36)" fill="#ffe6f1" stroke="none"/><text x="60" y="58" class="kind light">LEAFLET</text><text x="60" y="78" class="light">DEPARTED</text><path stroke="#ffe6f1" d="M28 87H92M40 95H80"/></g></svg>
+          </div>
+        </div>
+        <div class="leaf">
+          <div class="page front">
+            <div class="shot"><img src="images/appearance-obsession.jpg" width="1089" height="1400" alt="건물 입구에 세운 외모강박 인포그래픽 배너" style="object-position: 50% 38%" draggable="false" decoding="async"></div>
+            <div class="name"><b>외모강박</b><span>인포그래픽</span></div>
+            <div class="code" aria-hidden="true">P&lt;YEON&lt;&lt;INFOGRAPHIC&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</div>
+            <svg class="stamp" viewBox="0 0 120 120" aria-hidden="true" style="--turn: 12deg; color: #5b2a86"><g filter="url(#ink)"><circle cx="60" cy="60" r="53" stroke-width="10" stroke-linecap="round" stroke-dasharray="0 11.1"/><circle cx="60" cy="60" r="50" class="thick"/><use href="#plane-icon" transform="translate(60 31) rotate(-35) scale(.32)" fill="currentColor" stroke="none"/><path d="M16 47H104M16 73H104"/><text x="60" y="65">BOARDED</text><text x="60" y="84" class="kind" style="font-size:7px">INFOGRAPHIC</text><path class="solid" d="m60 89 2 4.2 4.6.6-3.4 3.2.9 4.6-4.1-2.3-4.1 2.3.9-4.6-3.4-3.2 4.6-.6Z"/></g></svg>
+          </div>
+          <div class="page back">
+            <div class="shot"><img src="images/chungking-express.jpg" width="1050" height="1400" alt="타일 위에 놓인 중경삼림 CD 커버" style="object-position: 50% 58%" draggable="false" decoding="async"></div>
+            <div class="name"><b>중경삼림</b><span>CD 커버</span></div>
+            <div class="code" aria-hidden="true">P&lt;YEON&lt;&lt;CD&lt;COVER&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</div>
+            <svg class="stamp" viewBox="0 0 120 120" aria-hidden="true" style="--turn: -11deg; color: #c4005f"><g filter="url(#ink)"><path class="thick" d="M4 26H116V50A10 10 0 0 0 116 70V94H4V70A10 10 0 0 0 4 50Z"/><path d="M16 46H104M16 74H104" stroke-dasharray="4 3"/><text x="60" y="40" class="kind">CD COVER</text><text x="60" y="65">TAKE OFF</text><use href="#plane-icon" transform="translate(60 84) rotate(-35) scale(.26)" fill="currentColor" stroke="none"/></g></svg>
+          </div>
+        </div>
+        <div class="leaf">
+          <div class="page front">
+            <div class="shot"><img src="images/old-man-and-the-sea.jpg" width="1045" height="1400" alt="노인과 바다 북커버와 머그컵" style="object-position: 50% 60%" draggable="false" decoding="async"></div>
+            <div class="name"><b>노인과 바다</b><span>북커버</span></div>
+            <div class="code" aria-hidden="true">P&lt;YEON&lt;&lt;BOOK&lt;COVER&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</div>
+            <svg class="stamp" viewBox="0 0 120 120" aria-hidden="true" style="--turn: 8deg; color: #0b0709"><g filter="url(#ink)"><path class="thick" d="M37 5H83L115 37V83L83 115H37L5 83V37Z"/><path d="M40 13H80L107 40V80L80 107H40L13 80V40Z"/><text x="60" y="41" class="kind">BOOK COVER</text><path class="solid" d="m60 80 2 4.2 4.6.6-3.4 3.2.9 4.6-4.1-2.3-4.1 2.3.9-4.6-3.4-3.2 4.6-.6Z"/><path class="solid" d="M5 48H115V72H5Z"/><text x="60" y="65" class="light">CLEARED</text></g></svg>
+          </div>
+          <div class="page back">
+            <div class="shot"><img src="images/anikit.jpg" width="1400" height="788" alt="AniKit 의료 키트를 사용하는 어린이" style="object-position: 60% 50%" draggable="false" decoding="async"></div>
+            <div class="name"><b>AniKit</b><span>제품 디자인</span><span class="about">소아당뇨 환자를 위한 동물 의료 키트</span></div>
+            <div class="code" aria-hidden="true">P&lt;YEON&lt;&lt;PRODUCT&lt;DESIGN&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</div>
+            <svg class="stamp" viewBox="0 0 120 120" aria-hidden="true" style="--turn: -9deg; color: #5b2a86"><g filter="url(#ink)"><rect class="thick" x="10" y="10" width="100" height="100" rx="18"/><rect x="18" y="18" width="84" height="84" rx="11"/><text x="60" y="38" class="kind">PRODUCT</text><text x="60" y="63" style="font-size:19px">ENTRY</text><path class="solid" d="M56 73H64V80H71V88H64V95H56V88H49V80H56Z"/></g></svg>
+          </div>
+        </div>
+        <div class="leaf">
+          <div class="page front end"><svg viewBox="-40 -40 80 80" aria-hidden="true"><use href="#plane-icon"/></svg></div>
+        </div>
+      </div>
+      </div>
+      <div class="pager">
+        <button type="button" class="turn" aria-label="이전 장"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M14 8H2M7 3 2 8l5 5"/></svg></button>
+        <ol class="index">
+          <li><button type="button">BAPE</button></li>
+          <li><button type="button">대전 빵축제</button></li>
+          <li><button type="button">서울주류와인박람회</button></li>
+          <li><button type="button">모닝글로리</button></li>
+          <li><button type="button">조선의 5대 궁궐</button></li>
+          <li><button type="button">외모강박</button></li>
+          <li><button type="button">중경삼림</button></li>
+          <li><button type="button">노인과 바다</button></li>
+          <li><button type="button">AniKit</button></li>
+        </ol>
+        <button type="button" class="turn" aria-label="다음 장"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></button>
+      </div>
+      <p class="note">포트폴리오용 개인 작업</p>
+    </div>
+  </section>
+</main>
+
+<footer id="contact" lang="en">
+  Thank you for flying with yeon.
+  <ul class="links">
+    <li><a href="https://yyeoon.myportfolio.com/" target="_blank" rel="noopener">Portfolio</a></li>
+    <li><a href="https://www.instagram.com/28kirbyyy" target="_blank" rel="noopener">Instagram</a></li>
+    <li><a href="https://github.com/yyeoon" target="_blank" rel="noopener">GitHub</a></li>
+    <li><a class="mail" href="mailto:28kirbyyy@gmail.com" title="28kirbyyy@gmail.com" aria-live="polite">Email</a></li>
+  </ul>
+</footer>
+
+<script>
+(function () {
+  var $ = function (s) { return document.querySelector(s); };
+  var hero = $('.hero'), title = $('.hero h1');
+  var route = $('#route'), trail = $('#trail'), plane = $('#plane'), heading = $('#heading');
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 1. 항로: 화면 크기에 맞춰 비행기가 지나가는 길을 그려요
+  var wide = { w: 1366, h: 625, p: [-50,628, 80,612, 175,580, 212,512, 232,468, 214,444, 186,460, 138,488, 108,556, 160,578, 310,641, 960,590, 1420,330] };
+  var tall = { w: 375, h: 455, p: [-45,450, 60,438, 125,408, 135,353, 141,314, 120,304, 100,320, 65,346, 52,406, 90,420, 160,443, 300,390, 420,280] };
+  var len = 1, letters = [];
+
+  function split(el) {
+    var text = el.textContent;
+    el.setAttribute('aria-label', text);
+    el.textContent = '';
+    return Array.from(text).map(function (c) {
+      var s = document.createElement('span');
+      s.textContent = c;
+      s.setAttribute('aria-hidden', 'true');
+      el.appendChild(s);
+      return s;
+    });
+  }
+  // 안내판 글자를 한 칸씩 나눠요
+  var board = $('.flaps'), flaps = board.textContent.split('').map(function (c) { var s = document.createElement('span'); s.textContent = c; return s; });
+  board.replaceChildren.apply(board, flaps);
+  if (!still) letters = split(title).map(function (el) { return { el: el }; });
+
+  function draw() {
+    var W = hero.clientWidth, H = hero.clientHeight, s = W > 820 ? wide : tall;
+    var q = s.p.map(function (n, i) { return Math.round(i % 2 ? n * H / s.h : n * W / s.w); });
+    route.setAttribute('d', 'M' + q.slice(0, 2) + ' C' + q.slice(2).join(' '));
+    len = route.getTotalLength();
+    letters.forEach(function (l) {
+      l.x = title.offsetLeft + l.el.offsetLeft + l.el.offsetWidth / 2;
+      l.y = title.offsetTop + l.el.offsetTop + l.el.offsetHeight * .55;
+      l.size = l.el.offsetHeight;
+    });
+    if (still) { var p = onRoute(len * .82); place(p.x, p.y, p.a); }
+  }
+  function onRoute(d) {
+    var a = route.getPointAtLength(d), b = route.getPointAtLength(Math.min(d + 2, len)), c = route.getPointAtLength(Math.max(d - 2, 0));
+    return { x: a.x, y: a.y, a: Math.atan2(b.y - c.y, b.x - c.x) };
+  }
+  function place(x, y, a) {
+    plane.setAttribute('transform', 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') rotate(' + (a * 180 / Math.PI).toFixed(1) + ')');
+  }
+  // 상단 바: 첫 화면을 절반 넘게 지나면 보여줘요
+  var narrow = matchMedia('(max-width: 820px)');
+  var bar = $('.bar');
+  var sky = $('.sky'), mouse = null, deep = false;
+  function showBar() {
+    bar.classList.toggle('on', scrollY > hero.offsetHeight * .6);
+    deep = scrollY > hero.offsetHeight * .15;
+    sky.classList.toggle('small', deep);
+    sky.classList.toggle('away', deep && (!mouse || narrow.matches));
+  }
+  addEventListener('scroll', showBar, { passive: true });
+  showBar();
+
+  // 여권: 오른쪽을 누르면 다음 장, 왼쪽을 누르면 이전 장으로 넘어가요
+  var book = $('.book'), leaves = [], at = 0;
+  var names = Array.from(document.querySelectorAll('.index button')), arrows = document.querySelectorAll('.turn');
+  var arrive = function () {};
+  // 넓은 화면은 한 쪽에 작업 하나씩, 좁은 화면은 위쪽 면에 정보, 아래쪽 면에 이미지를 넣어요
+  var desk = $('.desk'), pages = Array.from(book.querySelectorAll('.page'));
+  var works = pages.slice(1, -1).map(function (page, i) {
+    var photo = document.createElement('div');
+    photo.className = 'page';
+    page.querySelector('.code').dataset.line = 'WORK<0' + (i + 1) + '<'.repeat(40);
+    return { info: page, photo: photo, shot: page.querySelector('.shot') };
+  });
+  function bind(single) {
+    var all = pages;
+    works.forEach(function (work) { (single ? work.photo : work.info).prepend(work.shot); });
+    if (single) all = works.reduce(function (list, work) { return list.concat(work.info, work.photo); }, [pages[0]]);
+    leaves.concat(Array.from(book.querySelectorAll('.leaf'))).forEach(function (leaf) { (leaf.timers || []).forEach(clearTimeout); leaf.remove(); });
+    leaves = [];
+    for (var i = 0; i < all.length; i += 2) {
+      var leaf = document.createElement('div');
+      leaf.className = 'leaf' + (i ? '' : ' first');
+      all.slice(i, i + 2).forEach(function (page, side) {
+        page.classList.toggle('front', !side);
+        page.classList.toggle('back', !!side);
+        leaf.appendChild(page);
+      });
+      leaf.up = leaves.length < at;
+      leaf.classList.toggle('turned', leaf.up);
+      leaves.push(leaf);
+      book.appendChild(leaf);
+    }
+    leaves.forEach(function (leaf, i) { settle(leaf, i); });
+    turnTo(at);
+  }
+  function show(p) { turnTo(narrow.matches ? p : Math.ceil(p / 2)); }
+  function step(way) { turnTo(at + way); }
+  function settle(leaf, i, z) { leaf.style.zIndex = z || (leaf.up ? i + 1 : leaves.length - i); }
+  function turnTo(n) {
+    n = Math.max(0, Math.min(n, leaves.length - 1));
+    var forward = n > at, order = 0, single = narrow.matches, low = Math.min(at, n), high = Math.max(at, n) - 1;
+    leaves.map(function (leaf, i) { return i; }).sort(function (a, b) { return forward ? a - b : b - a; }).forEach(function (i) {
+      var leaf = leaves[i], up = i < n;
+      if (!!leaf.up === up) return;
+      leaf.up = up;
+      (leaf.timers || []).forEach(clearTimeout);
+      var wait = still ? 0 : order++ * 120, half = still ? 0 : 450;
+      leaf.classList.remove('skip');
+      // 좁은 화면에서 여러 장을 건너뛰면 한 묶음으로 한 번에 넘겨요
+      if (single && i !== low && i !== high) {
+        leaf.classList.add('snap', 'skip');
+        leaf.classList.toggle('turned', up);
+        settle(leaf, i);
+        leaf.offsetWidth;
+        leaf.classList.remove('snap');
+        leaf.timers = [setTimeout(function () { leaf.classList.remove('skip'); }, still ? 0 : 900)];
+        return;
+      }
+      if (single) wait = 0;
+      leaf.timers = [
+        setTimeout(function () { settle(leaf, i, 50 + (up ? leaves.length - i : i)); leaf.classList.add('moving'); leaf.classList.toggle('turned', up); }, wait),
+        setTimeout(function () { settle(leaf, i, 50 + (up ? i : leaves.length - i)); }, wait + half),
+        setTimeout(function () { settle(leaf, i); leaf.classList.remove('moving'); }, wait + half * 2)
+      ];
+    });
+    var changed = n !== at;
+    at = n;
+    book.classList.toggle('closed', at === 0);
+    leaves.forEach(function (leaf, i) {
+      leaf.classList.toggle('next', i === at && at < leaves.length - 1);
+      Array.from(leaf.children).forEach(function (page) {
+        var now = page.classList.contains('front') ? i === at : i === at - 1;
+        page.classList.toggle('now', now);
+        page.inert = !now;
+        if (now && changed && !single && page.querySelector('b')) arrive(page);
+      });
+    });
+    names.forEach(function (b, i) {
+      if (at && (single ? i === at - 1 : i === at * 2 - 2 || i === at * 2 - 1)) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+    });
+    if (single) {
+      var list = $('.index'), here = names[Math.max(0, at - 1)];
+      list.scrollTo({ left: here.offsetLeft + here.offsetWidth / 2 - list.clientWidth / 2, behavior: still ? 'instant' : 'smooth' });
+    }
+    arrows[0].disabled = at === 0;
+    arrows[1].disabled = at === leaves.length - 1;
+  }
+  bind(narrow.matches);
+  arrows[0].addEventListener('click', function () { step(-1); });
+  arrows[1].addEventListener('click', function () { step(1); });
+  names.forEach(function (b, i) { b.addEventListener('click', function () { show(i + 1); }); });
+
+  var press = null;
+  book.addEventListener('pointerdown', function (e) { press = { x: e.clientX, y: e.clientY }; });
+  book.addEventListener('pointercancel', function () { press = null; });
+  book.addEventListener('pointerup', function (e) {
+    if (!press) return;
+    var dx = e.clientX - press.x, dy = e.clientY - press.y, r = (narrow.matches ? desk : book).getBoundingClientRect();
+    press = null;
+    if (Math.abs(dx) > 30) step(dx < 0 ? 1 : -1);
+    else if (Math.abs(dy) < 10) step(at === 0 || (narrow.matches ? e.clientY > r.top + r.height / 2 : e.clientX > r.left + r.width / 2) ? 1 : -1);
+  });
+  // 화면에 보이면 표지가 저절로 열려요
+  new IntersectionObserver(function (seen, watcher) {
+    if (!seen[0].isIntersecting) return;
+    watcher.disconnect();
+    setTimeout(function () { if (at === 0) show(1); }, 600);
+  }, { threshold: .6 }).observe(desk);
+  narrow.addEventListener('change', function () {
+    at = narrow.matches ? Math.max(0, at * 2 - 1) : Math.ceil(at / 2);
+    bind(narrow.matches);
+    showBar();
+  });
+
+  draw();
+  new ResizeObserver(draw).observe(hero);
+  if (document.fonts) document.fonts.ready.then(draw);
+  // 이메일: 메일 쓰기를 열면서, 메일 앱이 없는 컴퓨터를 위해 주소도 복사해요
+  var mail = $('.mail'), mailTimer;
+  mail.addEventListener('click', function () {
+    if (!navigator.clipboard) return;
+    navigator.clipboard.writeText(mail.title).then(function () {
+      mail.textContent = 'Email copied';
+      clearTimeout(mailTimer);
+      mailTimer = setTimeout(function () { mail.textContent = 'Email'; }, 2500);
+    }, function () {});
+  });
+
+  // 탑승권: 조각을 잡아당기면 절취선이 톡톡 벌어지다가 똑 끊어져요
+  var pass = $('.pass'), stub = $('.stub'), ticket = $('.pass-main'), hint = $('.hint'), grab = null, touched = false;
+  function crumbs(count, spot) {
+    if (still) return;
+    var w = ticket.offsetWidth, h = ticket.offsetHeight;
+    for (var i = 0; i < count; i++) {
+      var bit = document.createElement('i'), t = spot === undefined ? Math.random() : spot;
+      bit.className = 'crumb';
+      bit.style.left = (narrow.matches ? w * t : w) + 'px';
+      bit.style.top = (narrow.matches ? h : h * t) + 'px';
+      pass.appendChild(bit);
+      var x = (Math.random() - .5) * 110, y = -20 - Math.random() * 40;
+      bit.animate([
+        { transform: 'none', opacity: 1 },
+        { transform: 'translate(' + x * .6 + 'px,' + y + 'px) rotate(' + x * 2 + 'deg)', opacity: 1, offset: .35 },
+        { transform: 'translate(' + x + 'px,' + (90 + Math.random() * 70) + 'px) rotate(' + x * 6 + 'deg)', opacity: 0 }
+      ], { duration: 700 + Math.random() * 400, easing: 'ease-in' }).onfinish = function () { this.effect.target.remove(); };
+    }
+  }
+  function tearTo(torn, tap) {
+    pass.classList.toggle('tap', !!(torn && tap));
+    pass.classList.toggle('torn', torn);
+    stub.setAttribute('aria-pressed', torn);
+    hint.textContent = torn ? '티켓 조각을 누르면 다시 붙어요' : '티켓 조각을 잡고 당겨 보세요';
+    if (torn) setTimeout(crumbs, tap && !still ? 480 : 0, 16);
+  }
+  stub.addEventListener('pointerdown', function (e) {
+    if (e.button) return;
+    touched = true;
+    grab = { x: e.clientX, y: e.clientY, torn: pass.classList.contains('torn'), from: pass.classList.contains('torn'), notch: 0, moved: false };
+    stub.setPointerCapture(e.pointerId);
+    pass.classList.remove('tap');
+    pass.classList.add('held');
+  });
+  stub.addEventListener('pointermove', function (e) {
+    if (!grab) return;
+    var dx = e.clientX - grab.x, dy = e.clientY - grab.y, far = Math.hypot(dx, dy);
+    if (far > 6) grab.moved = true;
+    if (!grab.moved) return;
+    if (!grab.torn) {
+      // 구멍이 하나씩 끊어지는 것처럼 여덟 단계로 벌어져요
+      var notch = Math.min(8, Math.floor(far / 11));
+      if (notch > grab.notch) crumbs(2, narrow.matches ? 1 - notch / 9 : notch / 9);
+      grab.notch = notch;
+      stub.style.transform = 'rotate(' + notch * .6 + 'deg)';
+      if (notch < 8) return;
+      grab.torn = true;
+      tearTo(true);
+      if (!still) ticket.animate([{ transform: 'none' }, { transform: narrow.matches ? 'translateY(-6px)' : 'translateX(-8px)' }, { transform: 'none' }], { duration: 320, easing: 'ease-out' });
+    }
+    grab.dx = Math.max(-160, Math.min(160, dx)); grab.dy = Math.max(-160, Math.min(160, dy));
+    stub.style.transform = 'translate(' + grab.dx + 'px,' + grab.dy + 'px) var(--tear) rotate(' + grab.dx * .05 + 'deg)';
+  });
+  function letGo(e) {
+    if (!grab) return;
+    var g = grab;
+    grab = null;
+    pass.classList.remove('held');
+    stub.style.transform = '';
+    if (e.type === 'pointercancel') return;
+    if (!g.moved) tearTo(!g.torn, true);
+    // 뜯은 조각을 제자리로 끌어다 놓으면 다시 붙어요
+    else if (g.from && Math.hypot(g.dx + (narrow.matches ? 3 : 20), g.dy + (narrow.matches ? 16 : 7)) < 14) tearTo(false);
+  }
+  stub.addEventListener('pointerup', letGo);
+  stub.addEventListener('pointercancel', letGo);
+  stub.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    e.preventDefault();
+    touched = true;
+    tearTo(!pass.classList.contains('torn'), true);
+  });
+
+  if (still) return;
+
+  // 화면에 보이면 당겨 보라고 조각이 살짝 들썩여요
+  new IntersectionObserver(function (seen, watcher) {
+    if (!seen[0].isIntersecting) return;
+    watcher.disconnect();
+    [700, 4200].forEach(function (wait) {
+      setTimeout(function () {
+        if (!touched) stub.animate([{ transform: 'none' }, { transform: 'rotate(2.4deg)' }, { transform: 'none' }, { transform: 'rotate(1.4deg)' }, { transform: 'none' }], { duration: 900, easing: 'ease-in-out' });
+      }, wait);
+    });
+  }, { threshold: .8 }).observe(stub);
+
+  // 공항 안내판: 글자가 촤르륵 바뀌며 두 문구를 번갈아 보여줘요 (두 문구 모두 12칸)
+  var signs = ['NOW BOARDING', 'GATE 01 OPEN'], sign = 0, wheel = 'ABCDEFGHIKLMNOPRSTUVWY0123456789';
+  function flap(text, spin, gap) {
+    flaps.forEach(function (el, i) {
+      var left = Math.round(spin + i * gap), end = text[i];
+      (function next() {
+        var last = left-- <= 0;
+        el.textContent = last ? end : wheel[Math.floor(Math.random() * wheel.length)];
+        el.animate([{ transform: 'perspective(300px) rotateX(-75deg)' }, { transform: 'none' }], { duration: last ? 220 : 55, easing: last ? 'cubic-bezier(.3, 1.8, .5, 1)' : 'linear' });
+        if (!last) setTimeout(next, 58);
+      })();
+    });
+  }
+  // 처음 들어오면 빈 판에서 다 같이 돌다가 왼쪽부터 한 글자씩 멈춰요
+  flaps.forEach(function (el) { el.textContent = ''; });
+  function open() {
+    if (document.hidden) { document.addEventListener('visibilitychange', open, { once: true }); return; }
+    setTimeout(function () { flap(signs[0], 12, 2.4); }, 350);
+    setInterval(function () {
+      if (deep || document.hidden) return;
+      sign = 1 - sign;
+      flap(signs[sign], 5, 1);
+    }, 8000);
+  }
+  Promise.race([document.fonts ? document.fonts.ready : 0, new Promise(function (done) { setTimeout(done, 1200); })]).then(open);
+
+  // 2. 비행기: 평소에는 항로를 날다가, 마우스나 손가락이 닿으면 따라와요
+  var pos = { x: 0, y: 0, a: 0 }, along = len * .5, chasing = false, target = null, lastMove = 0;
+  var back = { t: 1, time: 1, x: 0, y: 0 }, points = [], cut = 0, before = performance.now();
+
+  function call(e) {
+    target = { x: e.clientX, y: e.clientY };
+    lastMove = performance.now();
+    chasing = true;
+    hero.classList.add('free');
+  }
+  function release() {
+    if (!chasing) return;
+    chasing = false;
+    var p = onRoute(along);
+    back = { t: 0, time: Math.max(.8, Math.hypot(p.x - pos.x, p.y - pos.y) / 380), x: pos.x, y: pos.y };
+  }
+  function seeMouse(e) { mouse = { x: e.clientX, y: e.clientY }; showBar(); }
+  addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') { seeMouse(e); call(e); } });
+  addEventListener('wheel', seeMouse, { passive: true });
+  hero.addEventListener('pointerdown', call);
+  document.documentElement.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse' && !deep) release(); });
+  function turn(from, to) { return Math.atan2(Math.sin(to - from), Math.cos(to - from)); }
+
+  // 핑크색과 여권 속지 위를 지날 때는 점선이 검정으로 보여요
+  var dark = $('#trail-dark'), clip = $('#on-pink path');
+  var pinks = [$('.pass-main'), $('.cover'), stub, $('footer')].concat(Array.from(arrows));
+  function pinkAreas() {
+    return pinks.map(function (el) {
+      if (el.disabled) return '';
+      // 여권이 펼쳐지면 표지 대신 속지 전체를 검정 점선 구역으로 써요
+      if (el === pinks[1] && leaves[0].up) el = book;
+      var b = el.getBoundingClientRect();
+      if (b.bottom < 0 || b.top > innerHeight || !b.width) return '';
+      var r = Math.min(parseFloat(getComputedStyle(el).borderTopRightRadius) * (el.tagName === 'BUTTON' ? b.width / 100 : 1) || (el === book ? 18 : 0), b.width / 2, b.height / 2);
+      var arc = 'a' + r + ' ' + r + ' 0 0 1 ';
+      return 'M' + (b.left + r) + ' ' + b.top + 'H' + (b.right - r) + arc + r + ' ' + r + 'V' + (b.bottom - r) + arc + -r + ' ' + r +
+        'H' + (b.left + r) + arc + -r + ' ' + -r + 'V' + (b.top + r) + arc + r + ' ' + -r + 'Z';
+    }).join('') + (leaves[0].up ? Array.from(book.querySelectorAll('.now .shot')).map(function (el) {
+      // 작업 이미지 위에서는 다시 핑크 점선으로 보여요
+      var b = el.getBoundingClientRect();
+      return 'M' + b.left + ' ' + b.top + 'H' + b.right + 'V' + b.bottom + 'H' + b.left + 'Z';
+    }).join('') : '');
+  }
+
+  function fly(now) {
+    requestAnimationFrame(fly);
+    var dt = Math.min((now - before) / 1000, .05);
+    before = now;
+    if (deep && (!mouse || narrow.matches)) return;
+    // 아래로 내려가면 마우스 바로 옆에 작게 머물러요
+    if (deep) {
+      chasing = true;
+      hero.classList.add('free');
+      target = { x: Math.min(mouse.x + 30, innerWidth - 40), y: Math.min(mouse.y + 34, innerHeight - 24) };
+    }
+
+    if (chasing) {
+      if (!deep && now - lastMove > 3000) release();
+      var dx = target.x - pos.x, dy = target.y - pos.y;
+      var away = Math.hypot(dx, dy);
+      var speed = deep ? (away < 5 ? 0 : Math.min(away * 4, 1100)) : Math.min(Math.max(away * 2.4, 190), 760);
+      var most = (speed ? (deep ? 9 : 4.8) : 0) * dt;
+      pos.a += Math.max(-most, Math.min(most, turn(pos.a, Math.atan2(dy, dx))));
+      pos.x += Math.cos(pos.a) * speed * dt;
+      pos.y = Math.min(pos.y + Math.sin(pos.a) * speed * dt, (deep ? innerHeight : hero.clientHeight - 38));
+      if (speed) points.push([pos.x, pos.y]);
+    } else {
+      along += len / 12 * dt;
+      if (along > len) along = 0;
+      var p = onRoute(along);
+      if (back.t < 1) {
+        back.t = Math.min(1, back.t + dt / back.time);
+        if (back.t > .7) hero.classList.remove('free');
+        var k = back.t * back.t * (3 - 2 * back.t);
+        var nx = back.x + (p.x - back.x) * k, ny = back.y + (p.y - back.y) * k;
+        var aim = back.t > .75 ? p.a : Math.atan2(ny - pos.y, nx - pos.x);
+        pos.a += turn(pos.a, aim) * Math.min(1, dt * 8);
+        pos.x = nx; pos.y = ny;
+      } else {
+        pos.a += turn(pos.a, p.a) * Math.min(1, dt * 14);
+        pos.x = p.x; pos.y = p.y;
+      }
+    }
+    place(pos.x, pos.y, pos.a);
+    // 펼친 여권의 연한 종이 위에서는 비행기가 핑크색으로 보여요
+    var paper = deep && at > 0 && book.getBoundingClientRect();
+    sky.classList.toggle('on-page', !!paper && pos.x > paper.left && pos.x < paper.right && pos.y > paper.top && pos.y < paper.bottom);
+
+    // 비행 정보: 비행기가 향하는 방향을 나침반 각도로 보여줘요
+    var compass = (Math.round(pos.a * 180 / Math.PI + 90) % 360 + 360) % 360;
+    heading.textContent = ('00' + compass).slice(-3) + '°';
+
+    // 비행기 뒤에 남는 점선
+    var total = 0, i;
+    for (i = 1; i < points.length; i++) total += Math.hypot(points[i][0] - points[i - 1][0], points[i][1] - points[i - 1][1]);
+    var keep = chasing && speed ? (deep ? 90 : 240) : Math.max(0, total - 700 * dt);
+    while (points.length > 1 && total > keep) {
+      var d = Math.hypot(points[1][0] - points[0][0], points[1][1] - points[0][1]);
+      total -= d; cut += d; points.shift();
+    }
+    if (!chasing && points.length < 3) points = [];
+    var line = points.length > 1 ? 'M' + points.map(function (q) { return q[0].toFixed(1) + ' ' + q[1].toFixed(1); }).join('L') : '';
+    [trail, dark].forEach(function (el) {
+      el.setAttribute('d', line);
+      el.setAttribute('stroke-dashoffset', (cut % 20).toFixed(1));
+    });
+    if (line) clip.setAttribute('d', pinkAreas());
+
+    // 비행기가 가까이 지나가면 yeon 글자가 비켜나요
+    letters.forEach(function (l) {
+      var x = l.x - pos.x, y = l.y - pos.y, far = Math.hypot(x, y) || 1;
+      var push = Math.max(0, 1 - far / (l.size * .75));
+      push = push * push * l.size * .16;
+      l.el.style.transform = push ? 'translate(' + (x / far * push).toFixed(1) + 'px,' + (y / far * push).toFixed(1) + 'px) rotate(' + (x / far * push * .12).toFixed(1) + 'deg)' : '';
+    });
+  }
+  var first = onRoute(along);
+  pos = { x: first.x, y: first.y, a: first.a };
+  place(pos.x, pos.y, pos.a);
+  requestAnimationFrame(fly);
+
+  // 스크롤: 휠을 굴리면 부드럽게 미끄러지다 천천히 멈춰요
+  var AMOUNT = .8;  // 한 번에 내려가는 거리 (작을수록 조금씩)
+  var SOFT = 4.5;   // 멈추는 빠르기 (작을수록 더 오래 미끄러져요)
+  var goal = 0, now = 0, gliding = false, last = 0;
+
+  function glideTo(y) {
+    if (!gliding) now = scrollY;
+    goal = Math.max(0, Math.min(y, document.documentElement.scrollHeight - innerHeight));
+    if (gliding) return;
+    gliding = true;
+    last = performance.now();
+    requestAnimationFrame(glide);
+  }
+  function glide(time) {
+    if (!gliding) return;
+    if (Math.abs(scrollY - now) > 2) { gliding = false; return; }
+    var dt = Math.max(0, Math.min((time - last) / 1000, .05));
+    last = time;
+    now += (goal - now) * (1 - Math.exp(-SOFT * dt));
+    if (Math.abs(goal - now) < .5) { now = goal; gliding = false; }
+    scrollTo({ top: now, behavior: 'instant' });
+    if (gliding) requestAnimationFrame(glide);
+  }
+  addEventListener('wheel', function (e) {
+    if (e.ctrlKey || e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    e.preventDefault();
+    var unit = e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? innerHeight : 1;
+    glideTo((gliding ? goal : scrollY) + e.deltaY * unit * AMOUNT);
+  }, { passive: false });
+  addEventListener('pointerdown', function () { gliding = false; });
+  addEventListener('keydown', function () { gliding = false; });
+  document.querySelectorAll('.bar a').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var place = document.getElementById(a.hash.slice(1));
+      glideTo(place ? place.getBoundingClientRect().top + scrollY : 0);
+    });
+  });
+
+  // 3. 제목: 스크롤하면 글자가 차례로 켜져요
+  var heads = Array.from(document.querySelectorAll('h2')).map(function (h) { return { el: h, chars: split(h) }; });
+  function light() {
+    var end = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+    heads.forEach(function (h) {
+      var on = end ? 1 : (innerHeight * .95 - h.el.getBoundingClientRect().top) / (innerHeight * .3);
+      h.chars.forEach(function (c, i) {
+        var v = on * (h.chars.length + 4) - i;
+        c.style.opacity = Math.max(.15, Math.min(1, v / 4));
+      });
+    });
+  }
+  addEventListener('scroll', light, { passive: true });
+  addEventListener('resize', light);
+  light();
+
+  // 4. 출발 안내판: 여권을 넘기면 제목 글자가 차르륵 바뀌어요
+  var korean = '가나다라마바사아자차카타파하', latin = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  function flip(row) {
+    if (row.busy) return;
+    row.busy = true;
+    var b = row.querySelector('b'), chars = Array.from(b.textContent), step = 0;
+    var timer = setInterval(function () {
+      step++;
+      b.textContent = chars.map(function (c, i) {
+        if (step > 4 + i * 1.4 || c === ' ' || /\d/.test(c)) return c;
+        var set = /[A-Za-z]/.test(c) ? latin : korean;
+        return set[Math.floor(Math.random() * set.length)];
+      }).join('');
+      if (step > 4 + chars.length * 1.4) { clearInterval(timer); b.textContent = chars.join(''); row.busy = false; }
+    }, 45);
+  }
+  arrive = function (page) { setTimeout(flip, 450, page); };
+})();
+</script>
+
+</body>
+</html>
