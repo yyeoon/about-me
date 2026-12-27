@@ -736,7 +736,7 @@
   @media (max-width: 820px) {
     .ck-goods { grid-template-columns: 1fr 1.15fr; }
     .ck-goods figure:first-child { grid-column: 1 / -1; width: 42%; margin: 0 auto; }
-    .ck-goods figcaption { margin-top: 8px; font-size: 10px; }
+    .ck-goods figcaption { margin-top: 8px; font-size: 11px; }
   }
   @media (max-width: 500px) {
     .ck-cover { grid-template-columns: minmax(0, 1536fr) minmax(0, 94fr) minmax(0, 1536fr); }
@@ -798,7 +798,7 @@
   .detail.long .mg-new { display: inline-block; width: auto; height: auto; margin-top: 10px; padding: 9px 22px; border: 0; border-radius: 99px; background: #303434; color: #fff; font: 700 14px/1.5 var(--body); }
   .detail.long .mg-new:focus-visible { outline: 3px solid #1f6b93; outline-offset: 3px; }
   @media (prefers-reduced-motion: reduce) { .mg-vine, .mg-petals { transition: none; } }
-  @media (max-width: 820px) { .mg-goods figcaption { margin-top: 8px; font-size: 10px; } }
+  @media (max-width: 820px) { .mg-goods figcaption { margin-top: 8px; font-size: 11px; } }
   @media (max-width: 500px) {
     .mg-type { grid-template-columns: 1fr; gap: 44px; }
     .mg-type div + div { border-left: 0; }
@@ -907,7 +907,7 @@
   .detail.long .sea-again { visibility: hidden; margin-top: 2px; color: #c5d6e6; font-size: 13px; text-decoration: underline; text-underline-offset: 4px; }
   .detail.long .sea-again.on { visibility: visible; }
   .detail.long .sea-again:focus-visible { outline-color: #4fd0c4; }
-  @media (max-width: 820px) { .sea-goods figcaption { margin-top: 8px; font-size: 10px; } }
+  @media (max-width: 820px) { .sea-goods figcaption { margin-top: 8px; font-size: 11px; } }
   @media (max-width: 500px) { .sea-goods .wide > div { grid-template-columns: 1fr 1fr; } }
   /* 조선의 5대 궁궐: 먹색 바탕에 단청색 제목 */
   .case-text.palace { max-width: none; background: #1e1e1e; color: #f1ede6; padding-top: clamp(64px, 7.4vw, 130px); padding-bottom: clamp(64px, 7.4vw, 130px); }
@@ -946,7 +946,7 @@
     .case-grid { gap: 20px 14px; }
   }
   @media (max-width: 820px) {
-    .case-shelf figcaption { margin-top: 8px; font-size: 10px; }
+    .case-shelf figcaption { margin-top: 8px; font-size: 11px; }
     /* 긴 작품 페이지: 앱과 폰에서는 글씨를 작게 */
     .detail.long :is(.case p, .case h4, button) { font-size: 13px; }
     .detail.long .case .case-title { font-size: 26px; }
@@ -964,8 +964,8 @@
   @media (prefers-reduced-motion: reduce) { .detail[open] { animation: none; } }
 
   /* 도구 */
-  .pair { display: grid; grid-template-columns: 2fr 1fr; gap: clamp(64px, 6vw, 90px); }
-  .tools { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: clamp(28px, 5vw, 72px); }
+  .tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(18px, 2.4vw, 32px); }
+  .tools > div { padding-top: 16px; border-top: 1px solid var(--line); }
   .tools h3 { color: var(--pink); font-weight: 700; font-size: 16px; margin-bottom: 10px; }
   .tools li {
     font-family: var(--wide);
@@ -976,8 +976,47 @@
   }
 
   /* 쉬는 시간 */
-  .rest { display: grid; gap: 10px; }
-  .rest li { font-weight: 700; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.3; letter-spacing: -.01em; }
+  .bag-lead { margin-top:calc(-1 * clamp(12px, 2vw, 28px)); color:var(--soft); font-size:clamp(16px,1.4vw,19px); }
+
+  .bag-tags { list-style:none; padding:158px 0 0; display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(18px,2.4vw,32px); }
+  .bag-hang { position:relative; container-type:inline-size; transform-origin:50% -130px; transform:rotate(var(--lean)); }
+  .bag-cord { position:absolute; left:50%; top:-136px; width:60px; height:180px; margin-left:-30px; pointer-events:none; -webkit-mask-image:linear-gradient(transparent, #000 48px); mask-image:linear-gradient(transparent, #000 48px); }
+  .bag-cord.bag-rear { z-index:-1; }
+  .bag-face { fill:var(--strap); }
+  .bag-side { fill:color-mix(in srgb, var(--strap) 58%, #0b0709); }
+  .bag-tag {
+    display:flex; flex-direction:column; height:100%;
+    background:var(--bg); color:var(--ink); border-radius:22px;
+    mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='54' height='15'%3E%3Crect width='54' height='15' rx='7.5'/%3E%3C/svg%3E") 50% 29px / 54px 15px no-repeat, linear-gradient(#000 0 0); mask-composite:exclude;
+  }
+  .bag-top { display:flex; justify-content:space-between; align-items:center; height:72px; padding:0 7cqw; font-weight:700; font-size:15px; }
+  .bag-top svg { width:30px; fill:currentColor; }
+  .bag-code { display:flex; flex-direction:column; justify-content:space-between; height:47cqw; margin:4px 7cqw 0; padding:4cqw 0; border-top:3px solid; border-bottom:3px solid; font-family:var(--title); line-height:.74; letter-spacing:-.04em; white-space:nowrap; overflow:hidden; }
+  .bag-code span { display:flex; align-items:center; justify-content:space-between; font-size:var(--s); height:.74em; }
+  .bag-code svg { height:.8em; fill:currentColor; }
+  .bag-say { flex:1; padding:22px 7cqw 24px; }
+  .bag-say h3 { font-weight:900; font-size:clamp(20px,1.8vw,25px); line-height:1.3; letter-spacing:-.03em; }
+  .bag-say p { margin-top:8px; font-size:15px; font-weight:500; }
+  .bag-stubby { position:relative; height:112px; margin:0 7cqw; border-top:3px dashed; }
+  .bag-bars { position:absolute; left:0; right:0; top:22px; height:60px; background:repeating-linear-gradient(90deg, currentColor 0 3px, transparent 3px 6px, currentColor 6px 7px, transparent 7px 11px, currentColor 11px 16px, transparent 16px 18px, currentColor 18px 20px, transparent 20px 25px); }
+  .bag-stamp { position:absolute; right:-6px; top:-12px; width:112px; fill:none; stroke:currentColor; stroke-width:1.8; color:var(--stamp); transform:rotate(var(--turn)); }
+  .bag-stamp text { fill:currentColor; stroke:none; font-family:var(--title); font-size:13px; letter-spacing:-.02em; text-anchor:middle; }
+  .bag-stamp .bag-kind { font-size:9.5px; letter-spacing:0; }
+  .bag-stamp .bag-kind { paint-order:stroke; stroke:var(--bg); stroke-width:5; stroke-linejoin:round; }
+  .bag-stamp .bag-under { fill:var(--bg); stroke:var(--bg); stroke-width:14; stroke-linejoin:round; }
+  .bag-stamp .bag-thick { stroke-width:4.5; stroke-linejoin:round; }
+  .bag-stamp .bag-solid { fill:currentColor; stroke:none; }
+  .bag-stamp .bag-light { fill:var(--bg); }
+  .bag-stamp .bag-fill { fill:var(--bg); stroke:none; }
+  @media (max-width:820px) { .bag-tags { grid-template-columns:1fr; gap:152px; } .bag-hang { --lean:0deg !important; } }
+
+  /* 태그 흔들기: 고리 끝을 축으로 돌아요 */
+  .bag-hang { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; transform: rotate(var(--swing, var(--lean))); }
+  .bag-hang.held { cursor: grabbing; }
+  .bag-hang.moving { z-index: 1; }
+  .bag-loop { position: absolute; z-index: 1; left: 50%; top: -140px; width: 64px; height: 188px; margin-left: -32px; padding: 0; border: 0; border-radius: 12px; background: none; cursor: inherit; }
+  .bag-loop:focus-visible { outline: 3px solid var(--pink); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { .bag-hang { cursor: auto; user-select: auto; -webkit-user-select: auto; } .bag-loop, .bag-hint { display: none; } }
 
   main { overflow-x: clip; padding-bottom: clamp(80px, 12vw, 160px); }
   footer {
@@ -1108,8 +1147,11 @@
     .index li { flex: none; }
     .index button { padding: 0 8px; white-space: nowrap; }
     .profile { grid-template-columns: 1fr; }
-    .tools { grid-template-columns: 1fr; }
-    .pair { grid-template-columns: 1fr; }
+    .tools { display: block; }
+    .tools > div { display: grid; grid-template-columns: 64px 1fr; align-items: baseline; padding: 16px 0; }
+    .tools > div:last-child { border-bottom: 1px solid var(--line); }
+    .tools h3 { margin: 0; }
+    .tools ul { display: flex; flex-wrap: wrap; gap: 4px 20px; }
   }
   /* 폰: 화살표 동그라미는 30px로 작게, 누르는 영역은 44px 그대로 */
   @media (max-width: 500px) {
@@ -1241,32 +1283,75 @@
   </section>
 
   <section>
-    <div class="inner pair">
-      <div>
-        <h2>가방에 챙긴 도구</h2>
-        <div class="tools">
-          <div>
-            <h3>2D</h3>
-            <ul><li>Illustrator</li><li>Photoshop</li><li>Figma</li></ul>
-          </div>
-          <div>
-            <h3>3D</h3>
-            <ul><li>Blender</li><li>Adobe Dimension</li><li>NX</li><li>KeyShot</li></ul>
-          </div>
-          <div>
-            <h3>AI</h3>
-            <ul><li>Higgsfield</li></ul>
-          </div>
+    <div class="inner">
+      <h2>가방에 챙긴 도구</h2>
+      <div class="tools">
+        <div>
+          <h3>2D</h3>
+          <ul><li>Illustrator</li><li>Photoshop</li><li>Figma</li></ul>
+        </div>
+        <div>
+          <h3>3D</h3>
+          <ul><li>Blender</li><li>Adobe Dimension</li><li>NX</li><li>KeyShot</li></ul>
+        </div>
+        <div>
+          <h3>AI</h3>
+          <ul><li>Higgsfield</li></ul>
         </div>
       </div>
-      <div>
-        <h2>잠시 쉬어 가는 시간</h2>
-        <ul class="rest">
-          <li>게임하기</li>
-          <li>애니메이션 보기</li>
-          <li>노래 듣기</li>
-        </ul>
-      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="inner">
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+        <linearGradient id="bag-shade"><stop stop-color="#fff" stop-opacity=".3"/><stop offset=".07" stop-color="#fff" stop-opacity="0"/><stop offset=".9" stop-color="#0b0709" stop-opacity="0"/><stop offset="1" stop-color="#0b0709" stop-opacity=".16"/></linearGradient>
+        <linearGradient id="bag-metal" x2="1" y2="1"><stop stop-color="#f6f3f7"/><stop offset=".35" stop-color="#b9b2bd"/><stop offset=".55" stop-color="#ece8ee"/><stop offset="1" stop-color="#857d8a"/></linearGradient>
+        <linearGradient id="bag-fall" gradientUnits="userSpaceOnUse" x1="0" y1="27" x2="0" y2="37"><stop offset="0" stop-color="#0b0709" stop-opacity="0"/><stop offset="1" stop-color="#0b0709"/></linearGradient>
+        <filter id="bag-ink" x="-6%" y="-6%" width="112%" height="112%" color-interpolation-filters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency=".11" numOctaves="2" seed="4" result="wave"/><feDisplacementMap in="SourceGraphic" in2="wave" scale="2.6" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+          <feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="2" seed="9"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -6 0 0 0 4.6" result="grain"/>
+          <feComposite in="rough" in2="grain" operator="in"/>
+        </filter>
+        <g id="bag-strap"><path fill="#0b0709" opacity=".2" d="M15 1H19V29H15Z"/><path class="bag-side" d="M-13 -136H16.5V38H-13Z"/><path class="bag-face" d="M-15 -136H15V38H-15Z"/><path fill="url(#bag-shade)" d="M-15 -136H15V38H-15Z"/><g fill="#0b0709" opacity=".55"><ellipse cy="-104" rx="2" ry="2.6"/><ellipse cy="-92" rx="2" ry="2.6"/></g><path fill="#0b0709" opacity=".28" d="M-15 -78H15V-72H-15ZM-15 -40H15V-35H-15Z"/><ellipse cy="-57" rx="2.6" ry="3.2" fill="#0b0709" opacity=".6"/><path fill="url(#bag-metal)" stroke="#4d4650" stroke-width=".8" fill-rule="evenodd" d="M-17 -82H17Q23 -82 23 -76V-46Q23 -40 17 -40H-17Q-23 -40 -23 -46V-76Q-23 -82 -17 -82ZM-15 -76.5Q-17.5 -76.5 -17.5 -74V-48Q-17.5 -45.5 -15 -45.5H15Q17.5 -45.5 17.5 -48V-74Q17.5 -76.5 15 -76.5Z"/><path fill="none" stroke="#fff" stroke-width="1" stroke-linecap="round" opacity=".85" d="M-21 -48V-75Q-21 -80 -16 -80H12"/><rect x="-2.5" y="-84" width="5" height="27" rx="2.5" fill="url(#bag-metal)" stroke="#4d4650" stroke-width=".8"/><path fill="url(#bag-fall)" d="M-16 26H18V39H-16Z"/></g>
+      </defs></svg>
+      <h2>잠시 쉬어 가는 시간</h2>
+      <p class="bag-lead">쉴 때도 눈이 즐거운 것에 끌려요.</p>
+      <ul class="bag-tags">
+        <li class="bag-hang" style="--lean:-1.4deg; --strap:#fff3f8">
+          <svg class="bag-cord bag-rear" viewBox="-30 -136 60 180" aria-hidden="true"><path class="bag-side" d="M-13 -20H16V34H-13Z"/></svg>
+          <div class="bag-tag" style="--bg:#ff1a88; --ink:#0b0709; --stamp:#fff3f8">
+          <div class="bag-top"><span>게임</span><svg viewBox="-40 -40 80 80" aria-hidden="true"><use href="#plane-icon" transform="rotate(-45)"/></svg></div>
+          <div class="bag-code" aria-hidden="true"><span style="--s:14cqw">BALDUR’S</span><span style="--s:26cqw">GATE</span></div>
+          <div class="bag-say"><h3>발더스 게이트</h3><p>모험보다 먼저 시작되는 건 캐릭터 꾸미기. 세상에 하나뿐인 나만의 캐릭터를 만드는 시간이 즐거워요.</p></div>
+          <div class="bag-stubby" aria-hidden="true"><div class="bag-bars"></div>
+            <svg class="bag-stamp" viewBox="0 0 120 120" style="--turn:-12deg"><g filter="url(#bag-ink)"><circle cx="60" cy="60" r="55" class="bag-thick"/><text class="bag-kind"><textPath href="#arc-top" startOffset="50%">GAME</textPath></text><text class="bag-kind"><textPath href="#arc-bottom" startOffset="50%">YEON</textPath></text><use href="#plane-icon" transform="translate(60 36) rotate(-35) scale(.32)" class="bag-under"/><use href="#plane-icon" transform="translate(60 36) rotate(-35) scale(.32)" fill="currentColor" stroke="none"/><path class="bag-solid" d="M3 48H117V72H3Z"/><text x="60" y="65" class="bag-light">BOARDED</text></g></svg></div>
+        </div>
+          <svg class="bag-cord" viewBox="-30 -136 60 180" aria-hidden="true"><use href="#bag-strap"/></svg>
+        </li>
+        <li class="bag-hang" style="--lean:.9deg; --strap:#ff1a88">
+          <svg class="bag-cord bag-rear" viewBox="-30 -136 60 180" aria-hidden="true"><path class="bag-side" d="M-13 -20H16V34H-13Z"/></svg>
+          <div class="bag-tag" style="--bg:#fff3f8; --ink:#0b0709; --stamp:#e0006c">
+          <div class="bag-top"><span>애니메이션</span><svg viewBox="-40 -40 80 80" aria-hidden="true"><use href="#plane-icon" transform="rotate(-45)"/></svg></div>
+          <div class="bag-code" aria-hidden="true"><span style="--s:19cqw">JOJO’S</span><span style="--s:16.6cqw">BIZARRE</span></div>
+          <div class="bag-say"><h3>죠죠의 기묘한 모험</h3><p>눈을 사로잡는 그림과 색, 그 안에서 살아 움직이는 캐릭터와 이야기를 좋아해요.</p></div>
+          <div class="bag-stubby" aria-hidden="true"><div class="bag-bars"></div>
+            <svg class="bag-stamp" viewBox="0 0 120 120" style="--turn:9deg"><g filter="url(#bag-ink)"><path class="bag-thick" d="M37 5H83L115 37V83L83 115H37L5 83V37Z"/><path d="M40 13H80L107 40V80L80 107H40L13 80V40Z"/><text x="60" y="41" class="bag-kind">ANIMATION</text><use href="#plane-icon" transform="translate(60 88) rotate(-35) scale(.3)" class="bag-under"/><use href="#plane-icon" transform="translate(60 88) rotate(-35) scale(.3)" fill="currentColor" stroke="none"/><path class="bag-solid" d="M5 48H115V72H5Z"/><text x="60" y="65" class="bag-light">CLEARED</text></g></svg></div>
+        </div>
+          <svg class="bag-cord" viewBox="-30 -136 60 180" aria-hidden="true"><use href="#bag-strap"/></svg>
+        </li>
+        <li class="bag-hang" style="--lean:-.7deg; --strap:#ff1a88">
+          <svg class="bag-cord bag-rear" viewBox="-30 -136 60 180" aria-hidden="true"><path class="bag-side" d="M-13 -20H16V34H-13Z"/></svg>
+          <div class="bag-tag" style="--bg:#2a1a22; --ink:#ff1a88; --stamp:#fff3f8">
+          <div class="bag-top"><span>노래</span><svg viewBox="-40 -40 80 80" aria-hidden="true"><use href="#plane-icon" transform="rotate(-45)"/></svg></div>
+          <div class="bag-code" aria-hidden="true"><span style="--s:27cqw">ILLIT</span><span style="--s:17cqw">XG<svg viewBox="-37 -37 74 74"><use href="#plane-icon"/></svg></span></div>
+          <div class="bag-say" style="color:var(--text)"><h3>아일릿, XG</h3><p>아일릿과 XG는 귀로 듣고 눈으로도 즐겨요. 의상과 뮤직비디오, 앨범 디자인까지 하나의 콘셉트로 이어지는 게 좋아요.</p></div>
+          <div class="bag-stubby" aria-hidden="true"><div class="bag-bars"></div>
+            <svg class="bag-stamp" viewBox="0 0 120 120" style="--turn:-8deg"><g filter="url(#bag-ink)"><path class="bag-thick" d="M4 26H116V50A10 10 0 0 0 116 70V94H4V70A10 10 0 0 0 4 50Z"/><path class="bag-solid" d="M14 47H106V73H14Z"/><text x="60" y="40" class="bag-kind">MUSIC</text><text x="60" y="65" class="bag-light">TAKE OFF</text><use href="#plane-icon" transform="translate(60 84) rotate(-35) scale(.26)" class="bag-under"/><use href="#plane-icon" transform="translate(60 84) rotate(-35) scale(.26)" fill="currentColor" stroke="none"/></g></svg></div>
+        </div>
+          <svg class="bag-cord" viewBox="-30 -136 60 180" aria-hidden="true"><use href="#bag-strap"/></svg>
+        </li>
+      </ul>
     </div>
   </section>
 
@@ -2860,6 +2945,8 @@
     watcher.disconnect();
     setTimeout(function () { if (at === 0) show(1); }, 600);
   }, { threshold: .6 }).observe(desk);
+  // 키보드: Tab을 처음 누르면 표지를 미리 펼쳐서 작품 사진부터 고를 수 있어요
+  addEventListener('keydown', function first(e) { if (e.key !== 'Tab') return; removeEventListener('keydown', first); if (at === 0) show(1); });
   narrow.addEventListener('change', function () {
     at = narrow.matches ? Math.max(0, at * 2 - 1) : Math.ceil(at / 2);
     bind(narrow.matches);
@@ -3185,6 +3272,92 @@
     }, 45);
   }
   arrive = function (page) { setTimeout(flip, 450, page); };
+})();
+
+// 태그 흔들기: 고리 끝을 축으로 돌아요
+(function () {
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (still) return;
+  var PULL = 24, DRAG = 1.5, PUSH = 46, MOST = 14;   // 되돌아오는 힘, 멈추는 힘, 눌렀을 때 세기, 최대 각도
+  var narrow = matchMedia('(max-width: 820px)');
+  document.querySelectorAll('.bag-hang').forEach(function (el) {
+    var lean = parseFloat(el.style.getPropertyValue('--lean')) || 0, a = 0, v = 0, hold = null, then = 0, running = false;
+    function rest() { return narrow.matches ? 0 : lean; }
+    a = rest();
+    function put() { el.style.setProperty('--swing', a.toFixed(2) + 'deg'); }
+    function tick(now) {
+      var dt = Math.min((now - then) / 1000, .032);
+      then = now;
+      if (!hold || !hold.on) {
+        v += (-PULL * (a - rest()) - DRAG * v) * dt;
+        a += v * dt;
+        if (Math.abs(a) > MOST) { a = MOST * Math.sign(a); v = 0; }
+      }
+      if (!hold && Math.abs(v) < .15 && Math.abs(a - rest()) < .05) {
+        running = false;
+        el.classList.remove('moving');
+        el.style.removeProperty('--swing');
+        a = rest(); v = 0;
+        return;
+      }
+      put();
+      requestAnimationFrame(tick);
+    }
+    function go() {
+      if (running) return;
+      running = true; then = performance.now();
+      el.classList.add('moving');
+      requestAnimationFrame(tick);
+    }
+    // 고리 끝에서 손가락까지의 각도
+    function angle(e) {
+      var b = el.parentNode.getBoundingClientRect();
+      var x = b.left + el.offsetLeft - el.parentNode.offsetLeft * (el.offsetParent !== el.parentNode) + el.offsetWidth / 2;
+      var y = b.top + el.offsetTop - el.parentNode.offsetTop * (el.offsetParent !== el.parentNode) - 130;
+      return -Math.atan2(e.clientX - x, Math.max(40, e.clientY - y)) * 180 / Math.PI;
+    }
+    el.addEventListener('pointerdown', function (e) {
+      if (e.button) return;
+      hold = { x: e.clientX, from: angle(e), a: a, on: false, t: performance.now() };
+    });
+    el.addEventListener('pointermove', function (e) {
+      if (!hold) return;
+      if (!hold.on) {
+        if (Math.abs(e.clientX - hold.x) < 6) return;
+        hold.on = true; hold.from = angle(e); hold.a = a;
+        el.setPointerCapture(e.pointerId);
+        el.classList.add('held');
+        go();
+      }
+      var next = Math.max(-MOST, Math.min(MOST, hold.a + angle(e) - hold.from)), t = performance.now();
+      v = Math.max(-90, Math.min(90, (next - a) / Math.max(.008, (t - hold.t) / 1000)));
+      hold.t = t; a = next;
+    });
+    function drop(e) {
+      if (!hold) return;
+      var was = hold, b = el.getBoundingClientRect();
+      hold = null;
+      el.classList.remove('held');
+      if (was.on) { if (performance.now() - was.t > 80) v = 0; }
+      else if (e.type === 'pointerup') v += e.clientX > b.left + b.width / 2 ? PUSH : -PUSH;
+      else return;
+      go();
+    }
+    el.addEventListener('pointerup', drop);
+    el.addEventListener('pointercancel', drop);
+    addEventListener('pointerup', function () { if (hold && !hold.on) hold = null; });
+    // 키보드: 고리를 골라 Enter나 스페이스로 흔들어요
+    var loop = document.createElement('button');
+    loop.type = 'button';
+    loop.className = 'bag-loop';
+    loop.setAttribute('aria-label', el.querySelector('.bag-top span').textContent + ' 태그 흔들기');
+    loop.addEventListener('click', function (e) { if (e.detail === 0) { v += PUSH; go(); } });
+    el.prepend(loop);
+  });
+  var hint = document.createElement('p');
+  hint.className = 'hint bag-hint';
+  hint.textContent = '태그를 잡고 흔들어 보세요';
+  document.querySelector('.bag-tags').after(hint);
 })();
 </script>
 
