@@ -1008,10 +1008,16 @@
   .bag-stamp .bag-solid { fill:currentColor; stroke:none; }
   .bag-stamp .bag-light { fill:var(--bg); }
   .bag-stamp .bag-fill { fill:var(--bg); stroke:none; }
-  @media (max-width:820px) { .bag-tags { grid-template-columns:1fr; gap:152px; } .bag-hang { --lean:0deg !important; } }
+  @media (max-width:820px) {
+    /* 태그: 한 줄로 걸어 두고 옆으로 밀어서 봐요 */
+    .bag-tags { grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:min(248px,66vw); justify-content:safe center; gap:16px; margin:0 calc(-1 * var(--edge)); padding:158px var(--edge) 28px; overflow-x:auto; scroll-snap-type:x proximity; scroll-padding:0 var(--edge); scrollbar-width:none; }
+    .bag-tags::-webkit-scrollbar { display:none; }
+    .bag-hang { --lean:0deg !important; scroll-snap-align:start; }
+  }
 
   /* 태그 흔들기: 고리 끝을 축으로 돌아요 */
   .bag-hang { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; transform: rotate(var(--swing, var(--lean))); }
+  @media (max-width: 820px) { .bag-hang { touch-action: pan-x pan-y; } }
   .bag-hang.held { cursor: grabbing; }
   .bag-hang.moving { z-index: 1; }
   .bag-loop { position: absolute; z-index: 1; left: 50%; top: -140px; width: 64px; height: 188px; margin-left: -32px; padding: 0; border: 0; border-radius: 12px; background: none; cursor: inherit; }
@@ -1085,7 +1091,7 @@
     /* 여권: 좁은 화면에서는 위아래로 펼쳐요. 위는 정보, 아래는 이미지 */
     .desk {
       --w: min(440px, 100vw - 2 * var(--edge));
-      --h: max(var(--w) * .7, min(var(--w) * .86, (100svh - 210px) / 2));
+      --h: calc(var(--w) * .7);
     }
     .book { width: var(--w); height: calc(var(--h) * 2); perspective: 1500px; }
     .book.closed { transform: translateY(-25%); }
@@ -1118,16 +1124,17 @@
     .cover svg { left: 43.5%; right: auto; top: calc(51% - var(--w) * .065); width: 13%; transform: none; }
     .cover .globe { left: -8%; top: 36%; width: 116%; transform: rotate(-16deg); }
     .cover em { left: 0; right: 0; bottom: 11%; font-size: calc(var(--w) * .042); text-align: center; }
-    .name { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 0 14px; }
+    .name { flex: 1; display: grid; grid-template-columns: auto 1fr; align-content: end; gap: 10px 24px; padding: 0 0 12px; }
+    .name b { grid-column: 1 / -1; }
     .name b { font-size: 21px; }
     .name span { font-size: 15px; }
     .name b::before, .name span::before { display: block; margin-bottom: 1px; font-size: 12px; font-weight: 500; line-height: 1.4; color: #7a1f4c; }
     .name b::before { content: "작업명"; }
-    .name span { margin-top: 10px; color: var(--black); }
+    .name span { max-width: none; color: var(--black); }
     .name span::before { content: "종류"; }
-    .name .about { margin-top: 10px; font-size: 14px; }
+    .name .about { margin-top: 0; font-size: 14px; }
     .name .about::before { content: "설명"; }
-    .code { margin-bottom: 12px; }
+    .code { margin-bottom: 6px; }
     .code::after { content: attr(data-line); display: block; }
     .turn svg { transform: rotate(90deg); }
     .stamp { width: 23%; top: 8%; bottom: auto; }
@@ -2986,11 +2993,15 @@
       ], { duration: 700 + Math.random() * 400, easing: 'ease-in' }).onfinish = function () { this.effect.target.remove(); };
     }
   }
+  // 휴대폰에서는 당기면 화면이 움직여서, 눌러서 떼도록 안내해요
+  function guide(torn) { hint.textContent = torn ? '티켓 조각을 누르면 다시 붙어요' : narrow.matches ? '티켓 조각을 눌러서 떼어 보세요' : '티켓 조각을 잡고 당겨 보세요'; }
+  guide(false);
+  narrow.addEventListener('change', function () { guide(pass.classList.contains('torn')); });
   function tearTo(torn, tap) {
     pass.classList.toggle('tap', !!(torn && tap));
     pass.classList.toggle('torn', torn);
     stub.setAttribute('aria-pressed', torn);
-    hint.textContent = torn ? '티켓 조각을 누르면 다시 붙어요' : '티켓 조각을 잡고 당겨 보세요';
+    guide(torn);
     if (torn) setTimeout(crumbs, tap && !still ? 480 : 0, 16);
   }
   stub.addEventListener('pointerdown', function (e) {
@@ -3284,6 +3295,16 @@
     var lean = parseFloat(el.style.getPropertyValue('--lean')) || 0, a = 0, v = 0, hold = null, then = 0, running = false;
     function rest() { return narrow.matches ? 0 : lean; }
     a = rest();
+    // 좁은 화면: 줄을 옆으로 밀면 그 힘만큼 태그가 흔들려요
+    var row = el.parentNode, seen = 0;
+    function slides() { return narrow.matches && row.scrollWidth > row.clientWidth + 1; }
+    row.addEventListener('scroll', function () {
+      var d = row.scrollLeft - seen;
+      seen = row.scrollLeft;
+      if (Math.abs(d) > 80) return;
+      v = Math.max(-40, Math.min(40, v + d * .9));
+      go();
+    }, { passive: true });
     function put() { el.style.setProperty('--swing', a.toFixed(2) + 'deg'); }
     function tick(now) {
       var dt = Math.min((now - then) / 1000, .032);
@@ -3318,10 +3339,16 @@
     }
     el.addEventListener('pointerdown', function (e) {
       if (e.button) return;
-      hold = { x: e.clientX, from: angle(e), a: a, on: false, t: performance.now() };
+      hold = { x: e.clientX, left: row.scrollLeft, from: angle(e), a: a, on: false, t: performance.now() };
     });
     el.addEventListener('pointermove', function (e) {
       if (!hold) return;
+      if (slides()) {
+        if (Math.abs(e.clientX - hold.x) < 6 && !hold.slid) return;
+        if (!hold.slid) { hold.slid = true; el.setPointerCapture(e.pointerId); row.style.scrollSnapType = 'none'; }
+        if (e.pointerType === 'mouse') row.scrollLeft = hold.left + hold.x - e.clientX;
+        return;
+      }
       if (!hold.on) {
         if (Math.abs(e.clientX - hold.x) < 6) return;
         hold.on = true; hold.from = angle(e); hold.a = a;
@@ -3338,6 +3365,7 @@
       var was = hold, b = el.getBoundingClientRect();
       hold = null;
       el.classList.remove('held');
+      if (was.slid) { row.style.scrollSnapType = ''; return; }
       if (was.on) { if (performance.now() - was.t > 80) v = 0; }
       else if (e.type === 'pointerup') v += e.clientX > b.left + b.width / 2 ? PUSH : -PUSH;
       else return;
@@ -3356,7 +3384,7 @@
   });
   var hint = document.createElement('p');
   hint.className = 'hint bag-hint';
-  hint.textContent = '태그를 잡고 흔들어 보세요';
+  hint.textContent = narrow.matches ? '옆으로 밀거나 태그를 눌러 보세요' : '태그를 잡고 흔들어 보세요';
   document.querySelector('.bag-tags').after(hint);
 })();
 </script>
