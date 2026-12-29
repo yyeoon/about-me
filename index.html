@@ -4,7 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>yeon | NOW BOARDING</title>
-<meta name="description" content="디자이너 yeon의 자기소개 사이트">
+<meta name="description" content="익숙한 것도 여행하듯 다시 보는 디자이너 yeon의 레주메와 포트폴리오">
+<meta property="og:type" content="website">
+<meta property="og:title" content="yeon | NOW BOARDING">
+<meta property="og:description" content="익숙한 것도 여행하듯 다시 보는 디자이너 yeon의 레주메와 포트폴리오">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Crect x='-50' y='-50' width='100' height='100' rx='22' fill='%23ff1a88'/%3E%3Cg fill='%230b0709' transform='rotate(-35)'%3E%3Cpath d='M36 0C36-4 29-6 22-6H-26C-33-4-33 4-26 6H22C29 6 36 4 36 0Z'/%3E%3Cpath d='M12-4-9-35H-18L-9-4ZM12 4-9 35H-18L-9 4ZM-20-3-32-16H-38L-32-3ZM-20 3-32 16H-38L-32 3Z'/%3E%3C/g%3E%3C/svg%3E">
 <meta name="theme-color" content="#0b0709">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,7 +17,6 @@
   /* 색을 바꾸고 싶으면 아래 값만 고치면 돼요 */
   :root {
     --black: #0b0709;
-    --panel: #1a1015;
     --line: #3d2430;
     --pink: #ff1a88;
     --text: #fff3f8;
@@ -156,15 +159,40 @@
     margin-bottom: clamp(24px, 3.4vw, 44px);
   }
 
-  /* 자기소개 */
-  .profile { display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(20px, 5vw, 72px); align-items: start; }
-  .profile .lead { font-weight: 700; font-size: clamp(19px, 1.9vw, 26px); line-height: 1.5; letter-spacing: -.02em; text-wrap: balance; }
-  .profile .lead b { color: var(--pink); }
-  .school { margin-top: 14px; font-size: 15px; font-weight: 500; }
-  .school span { margin-left: .5em; padding-left: .7em; border-left: 1px solid var(--pink); }
-  .profile .story { color: var(--soft); line-height: 1.85; }
-  .keywords { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
-  .keywords li { padding: 4px 14px; border: 1px solid var(--pink); border-radius: 99px; font-size: 14px; font-weight: 500; line-height: 1.6; }
+  /* 탑승객 소개: 레주메가 한 덩어리로 이어져요 */
+  .copy { font-weight: 900; font-size: clamp(26px, 4.4vw, 60px); line-height: 1.25; letter-spacing: -.045em; text-wrap: balance; }
+  .copy-story { max-width: 44em; margin: clamp(14px, 1.8vw, 24px) 0 clamp(32px, 4vw, 56px); color: var(--soft); line-height: 1.85; text-wrap: pretty; }
+  .who { display: grid; grid-template-columns: auto 1fr; gap: 28px clamp(32px, 6vw, 88px); }
+  .who .wide { grid-column: 1 / -1; }
+  .who dt { font-size: 14px; font-weight: 500; line-height: 1.4; }
+  .who dd { margin: 4px 0 0; font-size: clamp(17px, 1.6vw, 21px); font-weight: 700; line-height: 1.5; letter-spacing: -.02em; }
+  .who a { color: inherit; }
+  .who a:focus-visible { outline: 2px solid var(--black); outline-offset: 3px; }
+  .who + .stub strong { font-size: 34px; }
+  .cv { display: grid; grid-template-columns: 200px 1fr; gap: 16px clamp(24px, 4vw, 56px); padding: 26px 0 clamp(32px, 4vw, 52px); border-top: 1px solid var(--line); }
+  .first-cv { margin-top: clamp(36px, 4vw, 56px); }
+  .cv h3 { font-weight: 700; font-size: 18px; line-height: 1.6; letter-spacing: -.02em; text-wrap: balance; }
+  .cv p { color: var(--soft); text-wrap: pretty; }
+  .cv-rows > li { display: grid; grid-template-columns: 172px 1fr; gap: 2px 24px; }
+  .cv-rows > li + li { margin-top: 20px; }
+  .cv-key { font-family: var(--wide); font-weight: 500; line-height: 1.7; color: var(--pink); font-variant-numeric: tabular-nums; }
+  /* 도구: 이름만 한 줄로 */
+  .kit { align-items: baseline; padding: 22px 0; }
+  .kit ul { display: flex; flex-wrap: wrap; gap: 6px clamp(22px, 3vw, 44px); font-family: var(--wide); font-weight: 500; font-size: clamp(18px, 1.8vw, 24px); line-height: 1.4; }
+  .letter > div + div { margin-top: 32px; }
+  .letter h4 { font-weight: 700; font-size: 17px; line-height: 1.6; letter-spacing: -.02em; }
+  .letter p { margin-top: 8px; line-height: 1.9; }
+  .print-works { display: none; }
+  @media (max-width: 820px) {
+    .who { grid-template-columns: 1fr; gap: 18px; }
+    .who + .stub { flex-direction: row; align-items: center; }
+    .who + .stub strong { font-size: 24px; }
+    .who + .stub .barcode { flex: 1; max-width: 150px; height: 40px; }
+    .cv { grid-template-columns: 1fr; font-size: 14px; }
+    .cv h3 { font-size: 16px; }
+    .letter h4 { font-size: 15px; }
+    .cv-rows > li { grid-template-columns: 1fr; }
+  }
 
   /* 탑승권 */
   .pass {
@@ -209,29 +237,6 @@
     100% { transform: var(--tear); }
   }
   @keyframes recoil { 0%, 50%, 100% { transform: none; } 60% { transform: translate(var(--back, -5px, 0)); } }
-  .stops { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(18px, 2.6vw, 36px); }
-  .stops h3 {
-    font-weight: 900;
-    font-size: clamp(24px, 2.8vw, 38px);
-    line-height: 1.1;
-    letter-spacing: -.04em;
-  }
-  .track { display: flex; align-items: center; height: 14px; margin: 18px 0; }
-  .track::before {
-    content: "";
-    width: 14px; height: 14px;
-    border-radius: 50%;
-    background: var(--black);
-    flex: none;
-  }
-  .track::after {
-    content: "";
-    flex: 1;
-    border-top: 3px dashed var(--black);
-    margin: 0 calc(-1 * clamp(18px, 2.6vw, 36px)) 0 8px;
-  }
-  .stops li:last-child .track::after { display: none; }
-  .stops p { font-weight: 500; line-height: 1.65; }
   .stub {
     --cut: 0%;
     margin-left: -1px;
@@ -243,7 +248,6 @@
     gap: 24px;
   }
 
-  .stub p { font-weight: 700; line-height: 1.3; }
   .stub strong {
     display: block;
     font-family: var(--title);
@@ -261,8 +265,30 @@
       var(--black) 18px 20px, transparent 20px 25px);
   }
 
+  /* 디자인 탑승 과정: 세 단계를 잇는 비행 경로 */
+  .air { position: relative; }
+  .air svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  .air-line { stroke: #55253b; stroke-width: 3; stroke-dasharray: 11 9; }
+  .air-line.flown { stroke: var(--pink); }
+  .air circle { fill: var(--black); stroke: #8a3d60; stroke-width: 3; transition: fill .3s, stroke .3s; }
+  .air circle.on { fill: var(--pink); stroke: var(--pink); }
+  .air-plane { fill: var(--text); }
+  .stops { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(18px, 2.6vw, 36px); padding-top: 216px; }
+  .stops h3 { font-weight: 900; font-size: clamp(24px, 2.8vw, 38px); line-height: 1.1; letter-spacing: -.04em; opacity: .45; transition: opacity .4s; }
+  .stops .on h3 { opacity: 1; }
+  .stops p { margin-top: 14px; color: var(--soft); text-wrap: pretty; }
+  /* 휴대폰: 왼쪽, 오른쪽, 왼쪽으로 번갈아 놓고 경로가 화면을 가로질러요 */
+  @media (max-width: 599px) {
+    .stops { grid-template-columns: 1fr; gap: 36px; padding: 0 0 12px; }
+    .stops li { width: 66%; padding-top: 44px; }
+    .stops li:nth-child(2) { justify-self: end; text-align: right; }
+    .stops p { margin-top: 8px; }
+  }
+  /* 이 구역에서는 마우스를 따라오는 비행기를 잠깐 숨겨요 */
+  .sky.rest { opacity: 0; }
+
   /* 작업: 한 장씩 넘기는 여권 */
-  .desk { --w: max(150px, min(400px, 43vw, (100svh - 320px) * .72)); }
+  .desk { --w: max(150px, min(475px, (100vw - 2 * var(--edge) - 16px) / 2, (100svh - 260px) * .72)); }
   .book {
     --paper: #ffe6f1;
     position: relative;
@@ -414,7 +440,8 @@
     .book, .leaf { transition: none; }
     .moving .page::after, .now .stamp { animation: none; }
   }
-  .note { color: var(--soft); margin-top: 18px; text-align: center; }
+  #work h2 { margin-bottom: 10px; }
+  .note { color: var(--soft); margin-bottom: clamp(24px, 3vw, 36px); text-wrap: pretty; }
 
   /* 작품 페이지: 여권 사진을 누르면 화면 가득 열려요 */
   .detail {
@@ -464,11 +491,6 @@
   .dusk { background: linear-gradient(#ff9d5c, #ff6f91); mix-blend-mode: multiply; }
   .play > .lit { opacity: 0; border-radius: 0; }
   .night + .lit { filter: brightness(1.35) saturate(1.2); }
-  .halo { background: radial-gradient(ellipse 34% 52% at 50% 54%, rgba(150, 110, 255, .75), rgba(255, 90, 180, .22) 60%, transparent); mix-blend-mode: screen; opacity: 0; transition: opacity .5s; }
-  .lights .night { opacity: .8; }
-  .lights .lit { opacity: 1; animation: flicker .9s .35s backwards; }
-  .lights .halo { opacity: 1; animation: flicker .9s .35s backwards; }
-  @keyframes flicker { 0%, 12%, 24%, 40% { opacity: 0; } 8%, 18%, 34% { opacity: .8; } 50%, 100% { opacity: 1; } }
   .play-time { display: flex; align-items: center; gap: 16px; margin-top: 12px; }
   .play-time b { font-family: var(--title); font-weight: 400; font-size: 18px; min-width: 4em; color: var(--pink); }
   .play-time input { flex: 1; min-width: 0; height: 44px; margin: 0; accent-color: var(--pink); cursor: grab; }
@@ -963,18 +985,6 @@
   }
   @media (prefers-reduced-motion: reduce) { .detail[open] { animation: none; } }
 
-  /* 도구 */
-  .tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(18px, 2.4vw, 32px); }
-  .tools > div { padding-top: 16px; border-top: 1px solid var(--line); }
-  .tools h3 { color: var(--pink); font-weight: 700; font-size: 16px; margin-bottom: 10px; }
-  .tools li {
-    font-family: var(--wide);
-    font-weight: 500;
-    font-size: clamp(18px, 1.6vw, 22px);
-    line-height: 1.6;
-    letter-spacing: -.01em;
-  }
-
   /* 쉬는 시간 */
   .bag-lead { margin-top:calc(-1 * clamp(12px, 2vw, 28px)); color:var(--soft); font-size:clamp(16px,1.4vw,19px); }
 
@@ -1007,7 +1017,6 @@
   .bag-stamp .bag-thick { stroke-width:4.5; stroke-linejoin:round; }
   .bag-stamp .bag-solid { fill:currentColor; stroke:none; }
   .bag-stamp .bag-light { fill:var(--bg); }
-  .bag-stamp .bag-fill { fill:var(--bg); stroke:none; }
   @media (max-width:820px) {
     /* 태그: 한 줄로 걸어 두고 옆으로 밀어서 봐요 */
     .bag-tags { grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:min(248px,66vw); justify-content:safe center; gap:16px; margin:0 calc(-1 * var(--edge)); padding:158px var(--edge) 28px; overflow-x:auto; scroll-snap-type:x proximity; scroll-padding:0 var(--edge); scrollbar-width:none; }
@@ -1081,12 +1090,6 @@
       mask-composite: intersect;
     }
     .pass-main { border-radius: 22px 22px 0 0; }
-    .stops { grid-template-columns: 1fr; gap: 0; }
-    .stops li { position: relative; padding: 0 0 28px 34px; }
-    .stops li:last-child { padding-bottom: 0; }
-    .track { position: absolute; left: 0; top: 7px; bottom: -7px; height: auto; margin: 0; flex-direction: column; }
-    .track::after { border-top: 0; border-left: 3px dashed var(--black); margin: 6px 0; }
-    .stops h3 { margin-bottom: 6px; }
     .stub { margin: -1px 0 0; border-radius: 0 0 22px 22px; transform-origin: 0 0; }
     /* 여권: 좁은 화면에서는 위아래로 펼쳐요. 위는 정보, 아래는 이미지 */
     .desk {
@@ -1140,8 +1143,6 @@
     .stamp { width: 23%; top: 8%; bottom: auto; }
     /* 작업 목록: 한 줄로 두고 옆으로 밀어서 봐요 */
     #work .inner { display: flex; flex-direction: column; }
-    #work h2 { order: -2; margin-bottom: 8px; }
-    .note { order: -1; margin: 0 0 24px; text-align: left; }
     .pager { flex-wrap: wrap; gap: 20px 16px; }
     .index {
       order: 1; flex: 0 0 calc(100% + 2 * var(--edge)); margin: 0 calc(-1 * var(--edge)); padding: 0 var(--edge);
@@ -1153,18 +1154,72 @@
     .index::-webkit-scrollbar { display: none; }
     .index li { flex: none; }
     .index button { padding: 0 8px; white-space: nowrap; }
-    .profile { grid-template-columns: 1fr; }
-    .tools { display: block; }
-    .tools > div { display: grid; grid-template-columns: 64px 1fr; align-items: baseline; padding: 16px 0; }
-    .tools > div:last-child { border-bottom: 1px solid var(--line); }
-    .tools h3 { margin: 0; }
-    .tools ul { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+  }
+  /* 자리가 넉넉하면 작업 이름을 여권 왼쪽에 세로로 두고, 화살표는 여권 아래에 둬요 */
+  @media (min-width: 1100px), (min-width: 600px) and (max-width: 820px) {
+    .show { display: grid; grid-template-columns: auto 1fr 1fr; gap: 20px 12px; align-items: center; }
+    .pager { display: contents; }
+    .desk { grid-area: 1 / 2 / 2 / 4; }
+    .index { grid-area: 1 / 1; display: block; margin: 0; padding: 0; overflow: visible; -webkit-mask: none; mask: none; }
+    .index button { padding: 0; text-align: left; font-size: 16px; }
+    .pager .turn { grid-row: 2; grid-column: 2; justify-self: end; }
+    .pager .index + .turn { grid-column: 3; justify-self: start; }
+  }
+  @media (min-width: 1100px) {
+    .show { column-gap: 14px; }
+    .index { width: 190px; }
+    .index button { font-size: 18px; min-height: 48px; }
+    .desk { --w: max(150px, min(480px, (100vw - 2 * var(--edge) - 236px) / 2, (100svh - 180px) * .72)); }
+  }
+  @media (min-width: 600px) and (max-width: 820px) {
+    .index { width: 140px; }
+    .desk { --w: max(300px, min(560px, 100vw - 2 * var(--edge) - 180px, (100svh - 150px) / 1.4)); }
+    .book { margin: 0 auto; }
   }
   /* 폰: 화살표 동그라미는 30px로 작게, 누르는 영역은 44px 그대로 */
   @media (max-width: 500px) {
     .pager { gap: 10px 2px; margin-top: 14px; }
     .pager .turn, .pager .turn:disabled { padding: 0; border: 7px solid transparent; background-clip: padding-box; }
     .turn svg { width: 12px; height: 12px; }
+  }
+
+  /* 인쇄와 PDF: 레주메만 A4 세로, 흰 배경으로 */
+  @media print {
+    @page { size: A4 portrait; margin: 15mm; }
+    :root { --black: #fff; --text: #111; --soft: #333; --line: #bbb; --pink: #c4005f; }
+    body { font-size: 9.5pt; line-height: 1.6; }
+    .bar, .hero, .sky, .no-print, .desk, .pager, .hint, .stub, .crumb, footer { display: none !important; }
+    section { padding: 7mm 0 0; }
+    #about { padding-top: 0; }
+    #about h2 { display: none; }
+    h2 { font-size: 14pt; margin-bottom: 3mm; break-after: avoid; }
+    h2 * { opacity: 1 !important; }
+    .copy { font-size: 23pt; }
+    .copy-story { max-width: none; margin: 3mm 0 6mm; line-height: 1.7; }
+    .pass { display: block; color: #111; }
+    .who.pass-main { grid-template-columns: auto 1fr; gap: 3mm 14mm; padding: 5mm; background: none; -webkit-mask: none; mask: none; animation: none; border: 1px solid #111; border-radius: 3mm; }
+    .who dt { font-size: 8pt; }
+    .who dd { font-size: 10.5pt; margin: 0; }
+    .first-cv { margin-top: 6mm; }
+    .cv { display: block; position: relative; padding: 4mm 0 5mm; font-size: 9.5pt; }
+    .cv h3 { position: absolute; left: 0; top: 4mm; width: 34mm; font-size: 10.5pt; }
+    .cv-rows, .letter, .kit ul { margin-left: 38mm; }
+    .kit { padding: 1.5mm 0; }
+    .kit h3 { top: 1.5mm; }
+    .kit ul { gap: 0 8mm; font-size: 10.5pt; line-height: 1.6; }
+    .letter > div { break-inside: avoid; }
+    .letter > div + div { margin-top: 4mm; }
+    .letter h4 { font-size: 10pt; }
+    .letter p { margin-top: 1mm; line-height: 1.65; }
+    .cv-rows > li { grid-template-columns: 34mm 1fr; gap: 0 4mm; break-inside: avoid; }
+    .cv-rows > li + li { margin-top: 3mm; }
+    main { padding: 0; margin: 0; }
+    #work .inner { display: block; }
+    #work { break-inside: avoid; }
+    .note { margin: 0 0 3mm; }
+    .print-works { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm 5mm; margin-top: 3mm; }
+    .print-works img { display: block; width: 100%; height: 44mm; object-fit: cover; margin-bottom: 1.5mm; }
+    .print-works b { margin-right: 2mm; }
   }
 </style>
 </head>
@@ -1173,7 +1228,7 @@
 <nav class="bar" aria-label="상단 메뉴">
   <a class="logo" href="#top" aria-label="yeon, 첫 화면으로">yeon</a>
   <div class="menu" lang="en">
-    <a href="#about">About me</a>
+    <a href="#about">Resume</a>
     <a href="#work">Work</a>
     <a href="#contact">Contact</a>
   </div>
@@ -1246,70 +1301,110 @@
   <section id="about">
     <div class="inner">
       <h2>탑승객 소개</h2>
-      <div class="profile">
-        <div>
-          <p class="lead">낯선 길에서 새로움을 발견하는 디자이너 <b>yeon</b>입니다.</p>
-          <p class="school">한국공학대학교 <span>산업디자인공학전공</span></p>
-        </div>
-        <div>
-          <p class="story">여행의 묘미가 익숙함을 벗어나 새로운 풍경을 마주하는 것에 있듯, 저는 디자인 역시 당연하게 여겨지던 것들을 새로운 시각으로 바라보고 재해석하는 여정이라고 생각합니다. 다양한 환경을 세밀하게 관찰하며 얻은 영감을 바탕으로 보는 이에게 기분 좋은 낯섦과 신선한 시각적 경험을 선사하는 디자이너가 되겠습니다.</p>
-          <ul class="keywords" aria-label="키워드"><li>관찰형</li><li>탐구형</li><li>공감형</li><li>실행형</li><li>감각형</li><li>확장형</li><li>몰입형</li></ul>
+      <p class="copy">익숙한 것도 여행하듯 다시 보는 디자이너</p>
+      <p class="copy-story">매일 지나치는 장면도 여행지에 처음 온 사람처럼 들여다봅니다. 산업디자인을 전공하며 대상의 구조와 맥락을 읽는 법을 익혔고, 지금은 그 가치가 가장 잘 보이는 방식을 찾아 시각디자인으로 전합니다.</p>
+      <div class="pass">
+        <dl class="who pass-main">
+          <div><dt>이름</dt><dd>민혜연 <span lang="en">Hyeyeon Min</span></dd></div>
+          <div><dt>이메일</dt><dd><a href="mailto:28kirbyyy@gmail.com">28kirbyyy@gmail.com</a></dd></div>
+          <div class="wide"><dt>지원 분야</dt><dd>브랜드(BX), 편집·인쇄, SNS 콘텐츠, 일러스트·캐릭터 디자인</dd></div>
+        </dl>
+        <div class="stub" role="button" tabindex="0" aria-label="프로필 탑승권 조각 뜯기" aria-pressed="false"><strong lang="en">PROFILE</strong><div class="barcode" aria-hidden="true"></div></div>
+      </div>
+      <p class="hint">티켓 조각을 잡고 당겨 보세요</p>
+      <div class="cv first-cv">
+        <h3>핵심 역량</h3>
+        <ul class="cv-rows">
+          <li><span class="cv-key">기획·리서치</span><p>만들기 전에 레퍼런스와 근거부터 찾습니다. BAPE 포스터는 기존 광고의 특징을 분석해 반영했고, 소아당뇨 환아를 위한 의료키트 AniKit은 친구들 앞에서 키트를 꺼내기 어려워하는 아이들의 마음에서 출발해 모양을 정했습니다.</p></li>
+          <li><span class="cv-key">AI 활용</span><p>이미지 생성부터 웹 구현까지 AI를 작업에 씁니다. Figma로 그린 모닝글로리 사이트 시안을 Claude Code로 구현했고, 공항 탑승 콘셉트의 자기소개 사이트도 Claude Code로 만들었습니다.</p></li>
+          <li><span class="cv-key">커뮤니케이션·협업</span><p>4인 팀 과제 CORAL에서 리서치와 디자인을 함께 맡고, 3D 기획과 디자인 방향을 담당했습니다. 올리브영에서는 고객에게 맞는 제품을 추천했고, 빈티지 의류 온라인샵에서는 CS를 맡았습니다.</p></li>
+        </ul>
+      </div>
+      <div class="cv">
+        <h3>경력</h3>
+        <ul class="cv-rows">
+          <li><span class="cv-key">2025.06 – 2025.08</span><div><b>올리브영 · 아르바이트</b><p>진열과 매대, POP를 정리했습니다.</p><p>재고를 관리했습니다.</p><p>고객을 응대하고 맞춤 제품을 추천했습니다.</p><p>고객이 어떤 제품 앞에서 멈추고 무엇을 집어 드는지 가까이에서 살폈습니다.</p></div></li>
+          <li><span class="cv-key">2023.03 – 2023.08</span><div><b>빈티지 의류 온라인샵 · 아르바이트 (매니저)</b><p>빈티지 의류 상품을 촬영하고 보정했습니다.</p><p>SNS 이미지를 제작하고 상세페이지를 작성했습니다.</p><p>포장, 발송, CS를 맡아 주문부터 배송까지 운영했습니다.</p></div></li>
+        </ul>
+      </div>
+      <div class="cv">
+        <h3>학력·교육</h3>
+        <ul class="cv-rows">
+          <li><span class="cv-key">2026.12</span><div><b>Anthropic Academy</b><p>Claude 101, Claude Code 101 수료</p></div></li>
+          <li><span class="cv-key">2026.03 – 2026.12</span><div><b>CCLE Design Academy</b><p>시각디자인 마스터 과정 수료</p></div></li>
+          <li><span class="cv-key">2022.03 – 2026.08</span><div><b>한국공학대학교</b><p>산업디자인공학과 졸업, 학점 3.67 / 4.5, 졸업작품 ‘AniKit’</p><p>창업 과제 ‘CORAL’ (2025년 2학기, 4인 팀): 해양 폐플라스틱 업사이클링 조명 브랜드 기획. 리서치와 디자인 참여, 3D 기획과 디자인 방향 담당</p></div></li>
+          <li><span class="cv-key">2022.03 – 2022.08</span><div><b>한국공학대학교</b><p>2D그래픽기초 과정</p></div></li>
+          <li><span class="cv-key">– 2022</span><div><b>충남여자고등학교</b><p>졸업</p></div></li>
+        </ul>
+      </div>
+      <div class="cv">
+        <h3>활동·수상·자격</h3>
+        <ul class="cv-rows">
+          <li><span class="cv-key">2026</span><div><b>성적우수장학금</b><p>한국공학대학교</p></div></li>
+          <li><span class="cv-key">2024.07</span><div><b>OPIc 영어 IM2</b></div></li>
+          <li><span class="cv-key">2024</span><div><b>성적향상장학금</b><p>한국공학대학교</p></div></li>
+          <li><span class="cv-key">2022.04 – 2022.06</span><div><b>디자인 멘토링 ‘디펙트(Design Effect)’</b><p>아이디어 발상부터 시각화까지 학습, 좋아하는 제품을 주제로 포스터 제작</p></div></li>
+        </ul>
+      </div>
+      <div class="cv">
+        <h3>자기소개서</h3>
+        <div class="letter">
+          <div><h4>익숙한 것도 여행하듯 다시 봅니다</h4><p>저는 당연하게 지나치는 장면에서 질문을 찾는 편입니다. 산업디자인을 전공할 때, 완성도 높은 작품이 발표자료 때문에 제대로 평가받지 못하고 묻히는 경우를 보았습니다. 아무리 좋은 결과물도 보여주는 방향이 어긋나면 장점이 가려진다는 것을 그때 알았습니다. 이 생각은 빈티지 의류 온라인샵에서 확신으로 바뀌었습니다. 같은 옷도 사진을 다시 찍자 고객 반응이 달라졌습니다. 그래서 시각디자인을 진로로 정했습니다. 대상의 구조와 맥락을 먼저 이해하는 산업디자인의 시선은 지금도 저의 출발점입니다.</p></div>
+          <div><h4>로고 하나를 웹사이트까지 이어 갔습니다</h4><p>어릴 때 모닝글로리는 줄공책과 필기구를 구경하러 가는 것만으로 즐거운 곳이었습니다. 그 익숙한 브랜드를 다시 보고 싶어 리브랜딩 대상으로 골랐습니다. 로고 시안을 여러 개 만들고, 신뢰감과 손글씨의 느낌이 가장 잘 대비되는 안을 골랐습니다. morning은 단정한 고딕체로, glory는 첫 문장을 쓰는 순간을 닮은 필기체로 표현했습니다. 이 대비를 간판과 유니폼, 배송 차량에 적용했습니다. 브랜드 소개 사이트는 Figma로 시안을 만들고 Claude Code로 구현해, 로고에서 시작한 작업을 화면까지 이어 갔습니다. PDF 포트폴리오만으로는 제 생각을 전하기 어려워 자기소개 사이트도 공항 탑승 콘셉트로 직접 만들었습니다. 탑승권을 잡아당기는 인터랙션처럼 공항에서 실제로 만지는 물건을 화면 위로 옮겼습니다.</p></div>
+          <div><h4>가장 잘 보이는 방식을 찾겠습니다</h4><p>입사하면 브랜드가 누구에게 무엇을 전하려는지 이해하는 일부터 시작하겠습니다. BAPE 포스터를 만들 때 기존 광고부터 모아 특징을 찾았듯, 충분히 살펴본 뒤 방향을 정하겠습니다. 4인 팀 과제 CORAL에서 디자인 방향을 담당한 경험을 살려 팀과 기준을 맞추고, 브랜드 아이덴티티와 편집물, 온라인 콘텐츠에서 보는 사람에게 제대로 닿는 디자인을 만들겠습니다.</p></div>
         </div>
       </div>
     </div>
   </section>
 
-  <section>
+  <section class="no-print">
     <div class="inner">
       <h2>디자인 탑승 과정</h2>
-      <div class="pass">
-        <ol class="stops pass-main">
+      <div class="air">
+        <svg aria-hidden="true">
+          <mask id="air-done" maskUnits="userSpaceOnUse" x="-60" y="-60" width="4000" height="4000"><path fill="none" stroke="#fff" stroke-width="12"/></mask>
+          <path class="air-line" fill="none"/>
+          <path class="air-line flown" fill="none" mask="url(#air-done)"/>
+          <circle r="8"/><circle r="8"/><circle r="8"/>
+          <g class="air-plane"><use href="#plane-icon"/></g>
+        </svg>
+        <ol class="stops">
           <li>
             <h3>관찰</h3>
-            <div class="track"></div>
             <p>일상을 관찰해 해결할 문제를 발견합니다.</p>
           </li>
           <li>
             <h3>공감</h3>
-            <div class="track"></div>
             <p>사용자의 관점에서 문제의 원인을 파악합니다.</p>
           </li>
           <li>
             <h3>실행</h3>
-            <div class="track"></div>
             <p>아이디어를 직접 구현하고 결과를 검증합니다.</p>
           </li>
         </ol>
-        <div class="stub" role="button" tabindex="0" aria-label="디자이너 yeon 탑승권 조각 뜯기" aria-pressed="false">
-          <p>디자이너 <strong>yeon</strong></p>
-          <div class="barcode" aria-hidden="true"></div>
-        </div>
       </div>
-      <p class="hint">티켓 조각을 잡고 당겨 보세요</p>
     </div>
   </section>
 
   <section>
     <div class="inner">
       <h2>가방에 챙긴 도구</h2>
-      <div class="tools">
-        <div>
-          <h3>2D</h3>
-          <ul><li>Illustrator</li><li>Photoshop</li><li>Figma</li></ul>
-        </div>
-        <div>
-          <h3>3D</h3>
-          <ul><li>Blender</li><li>Adobe Dimension</li><li>NX</li><li>KeyShot</li></ul>
-        </div>
-        <div>
-          <h3>AI</h3>
-          <ul><li>Higgsfield</li></ul>
-        </div>
+      <div class="cv kit">
+        <h3>2D</h3>
+        <ul><li>Illustrator</li><li>Photoshop</li><li>InDesign</li><li>Figma</li></ul>
+      </div>
+      <div class="cv kit">
+        <h3>3D</h3>
+        <ul><li>NX 10</li><li>KeyShot</li><li>Blender</li><li>Adobe Dimension</li></ul>
+      </div>
+      <div class="cv kit">
+        <h3>AI</h3>
+        <ul><li>Claude Code</li><li>Higgsfield</li></ul>
       </div>
     </div>
   </section>
 
-  <section>
+  <section class="no-print">
     <div class="inner">
       <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
         <linearGradient id="bag-shade"><stop stop-color="#fff" stop-opacity=".3"/><stop offset=".07" stop-color="#fff" stop-opacity="0"/><stop offset=".9" stop-color="#0b0709" stop-opacity="0"/><stop offset="1" stop-color="#0b0709" stop-opacity=".16"/></linearGradient>
@@ -1364,7 +1459,9 @@
 
   <section id="work">
     <div class="inner">
-      <h2>지금까지 출발한 작업</h2>
+      <h2>대표 작업물</h2>
+      <p class="note">모두 포트폴리오용으로 만든 비공식 개인 작업입니다. 목업과 일부 작품 이미지에는 AI를 사용했습니다.</p>
+      <div class="show">
       <div class="desk">
       <div class="book closed">
         <div class="base"></div>
@@ -1404,10 +1501,10 @@
             <svg class="stamp" viewBox="0 0 120 120" aria-hidden="true" style="--turn: 7deg; color: #c4005f"><g filter="url(#ink)"><path class="thick" d="M60 8 115 107H5Z"/><path d="M60 25 101 99H19Z"/><use href="#plane-icon" transform="translate(60 54) rotate(-35) scale(.29)" fill="currentColor" stroke="none"/><text x="60" y="86" style="font-size:17px">VISA</text><text x="60" y="95" class="kind" style="font-size:6.5px">REBRANDING</text></g></svg>
           </div>
           <div class="page back">
-            <a class="shot" href="#work/joseon-palaces" draggable="false" aria-label="조선의 5대 궁궐 작품 페이지 보기"><img src="images/joseon-palaces.jpg" width="1400" height="933" alt="손에 든 조선의 5대 궁궐 리플렛" style="object-position: 60% 50%" draggable="false" decoding="async"></a>
-            <div class="name"><b>조선의 5대 궁궐</b><span>리플렛</span></div>
-            <div class="code" aria-hidden="true">P&lt;YEON&lt;&lt;LEAFLET&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</div>
-            <svg class="stamp" viewBox="0 0 120 120" aria-hidden="true" style="--turn: -6deg; color: #0b0709"><g filter="url(#ink)"><path class="solid" d="M7 114V57A53 53 0 0 1 113 57V114Z"/><path stroke="#ffe6f1" d="M14 107V58A46 46 0 0 1 106 58V107Z"/><use href="#plane-icon" transform="translate(60 34) rotate(-35) scale(.36)" fill="#ffe6f1" stroke="none"/><text x="60" y="58" class="kind light">LEAFLET</text><text x="60" y="78" class="light">DEPARTED</text><path stroke="#ffe6f1" d="M28 87H92M40 95H80"/></g></svg>
+            <a class="shot" href="#work/joseon-palaces" draggable="false" aria-label="조선의 5대 궁궐 작품 페이지 보기"><img src="images/joseon-palaces.jpg" width="1400" height="933" alt="손에 든 조선의 5대 궁궐 브로슈어" style="object-position: 60% 50%" draggable="false" decoding="async"></a>
+            <div class="name"><b>조선의 5대 궁궐</b><span>브로슈어</span></div>
+            <div class="code" aria-hidden="true">P&lt;YEON&lt;&lt;BROCHURE&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</div>
+            <svg class="stamp" viewBox="0 0 120 120" aria-hidden="true" style="--turn: -6deg; color: #0b0709"><g filter="url(#ink)"><path class="solid" d="M7 114V57A53 53 0 0 1 113 57V114Z"/><path stroke="#ffe6f1" d="M14 107V58A46 46 0 0 1 106 58V107Z"/><use href="#plane-icon" transform="translate(60 34) rotate(-35) scale(.36)" fill="#ffe6f1" stroke="none"/><text x="60" y="58" class="kind light">BROCHURE</text><text x="60" y="78" class="light">DEPARTED</text><path stroke="#ffe6f1" d="M28 87H92M40 95H80"/></g></svg>
           </div>
         </div>
         <div class="leaf">
@@ -1419,7 +1516,7 @@
           </div>
           <div class="page back">
             <a class="shot" href="#work/chungking-express" draggable="false" aria-label="중경삼림 작품 페이지 보기"><img src="images/chungking-express.jpg" width="1050" height="1400" alt="타일 위에 놓인 중경삼림 CD 커버" style="object-position: 50% 58%" draggable="false" decoding="async"></a>
-            <div class="name"><b>중경삼림</b><span>CD 커버</span></div>
+            <div class="name"><b>중경삼림</b><span>CD 앨범 커버</span></div>
             <div class="code" aria-hidden="true">P&lt;YEON&lt;&lt;CD&lt;COVER&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</div>
             <svg class="stamp" viewBox="0 0 120 120" aria-hidden="true" style="--turn: -11deg; color: #c4005f"><g filter="url(#ink)"><path class="thick" d="M4 26H116V50A10 10 0 0 0 116 70V94H4V70A10 10 0 0 0 4 50Z"/><path d="M16 46H104M16 74H104" stroke-dasharray="4 3"/><text x="60" y="40" class="kind">CD COVER</text><text x="60" y="65">TAKE OFF</text><use href="#plane-icon" transform="translate(60 84) rotate(-35) scale(.26)" fill="currentColor" stroke="none"/></g></svg>
           </div>
@@ -1458,9 +1555,22 @@
         </ol>
         <button type="button" class="turn" aria-label="다음 장"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></button>
       </div>
-      <p class="note">포트폴리오용 개인 작업</p>
+      </div>
+      <!-- PDF로 저장할 때만 여권 대신 보여요 -->
+      <ul class="print-works">
+        <li><img src="images/bape.jpg" alt="" style="object-position: 38% 50%"><b>BAPE</b><span>포스터</span></li>
+        <li><img src="images/daejeon-bread-festival.jpg" alt="" style="object-position: 90% 50%"><b>대전 빵축제</b><span>포스터</span></li>
+        <li><img src="images/seoul-wine-expo.jpg" alt=""><b>서울주류와인박람회</b><span>포스터</span></li>
+        <li><img src="images/morning-glory.jpg" alt="" style="object-position: 18% 50%"><b>모닝글로리</b><span>리브랜딩</span></li>
+        <li><img src="images/joseon-palaces.jpg" alt="" style="object-position: 60% 50%"><b>조선의 5대 궁궐</b><span>브로슈어</span></li>
+        <li><img src="images/appearance-obsession.jpg" alt="" style="object-position: 50% 38%"><b>외모강박</b><span>인포그래픽</span></li>
+        <li><img src="images/chungking-express.jpg" alt="" style="object-position: 50% 58%"><b>중경삼림</b><span>CD 앨범 커버</span></li>
+        <li><img src="images/old-man-and-the-sea.jpg" alt="" style="object-position: 50% 60%"><b>노인과 바다</b><span>북커버</span></li>
+        <li><img src="images/anikit.jpg" alt="" style="object-position: 60% 50%"><b>AniKit</b><span>제품 디자인</span></li>
+      </ul>
     </div>
   </section>
+
 </main>
 
 <footer id="contact" lang="en">
@@ -1478,7 +1588,7 @@
   <img draggable="false" decoding="async" class="full" src="images/bape/street.jpg" srcset="images/bape/street-s.jpg 1200w, images/bape/street.jpg 2560w" sizes="100vw" width="2560" height="1829" alt="벽돌 벽에 나란히 붙은 BAPE 포스터 앞을 자전거가 지나가는 거리">
   <section class="case-text">
     <p class="case-title">BAPE</p>
-    <p class="case-kind">포스터 / 포트폴리오용 개인 작업</p>
+    <p class="case-kind">포스터 / 포트폴리오용 비공식 개인 작업</p>
     <h4>CONCEPT</h4>
     <p>"미지근한 물에 목욕하는 유인원"이라는 풀네임을 크게 드러내 세상을 슬쩍 비튼 BAPE 특유의 능청스러운 태도를 표현했고, 포스터 곳곳에 베이비 마일로를 놓아 길거리에서 노는 듯한 가벼운 분위기를 살렸습니다. 카모 패턴의 샤크 후드를 입은 유인원은 옷을 하나의 캐릭터처럼 즐기는 브랜드의 유쾌함을 보여주는 그래픽으로 내세웠습니다.</p>
   </section>
@@ -1519,7 +1629,7 @@
   <img draggable="false" decoding="async" class="full" src="images/bread/banners.jpg" srcset="images/bread/banners-s.jpg 1200w, images/bread/banners.jpg 2880w" sizes="100vw" width="2880" height="1920" alt="건물 앞에 걸린 대전 빵축제 대형 현수막 네 장과 지나가는 사람들">
   <section class="case-text paper">
     <p class="case-title">대전 빵축제</p>
-    <p class="case-kind">포스터 / 포트폴리오용 개인 작업</p>
+    <p class="case-kind">포스터 / 포트폴리오용 비공식 개인 작업</p>
     <h4>CONCEPT</h4>
     <p>빵이 주인공인 축제인 만큼, 모든 요소가 빵을 돋보이게 하는 데 집중했습니다. 제빵 도구는 단색과 노이즈로 한발 물러서게 하고, 빵과 버터, 크림은 본연의 모습 그대로 담았습니다. 타이틀의 '빵' 글자는 둥글게 다듬어 말랑한 질감을 살렸고, 노란 빵과 대비되는 블루 바탕에 핑크 포인트를 더해 경쾌한 축제 분위기를 표현했습니다.</p>
   </section>
@@ -1562,7 +1672,7 @@
   <img draggable="false" decoding="async" class="full" src="images/wine/billboard.jpg" srcset="images/wine/billboard-s.jpg 1200w, images/wine/billboard.jpg 2880w" sizes="100vw" width="2880" height="2016" alt="건물 벽면의 대형 광고판에 걸린 서울국제주류&amp;와인박람회 포스터">
   <section class="case-text paper wine">
     <p class="case-title">서울국제주류&amp;와인박람회</p>
-    <p class="case-kind">포스터 / 포트폴리오용 개인 작업</p>
+    <p class="case-kind">포스터 / 포트폴리오용 비공식 개인 작업</p>
     <h4>CONCEPT</h4>
     <p>와인잔과 와인병, 포도, 코르크 따개처럼 보는 순간 와인이 떠오르는 사물을 포스터의 주인공으로 삼았습니다. 누구나 편하게 다가올 수 있도록 형태는 도형처럼 단순하게 정리하고, 샹들리에와 나비넥타이, 구두를 더해 와인을 즐기는 자리의 설레는 분위기까지 담았습니다.</p>
     <p>이 박람회는 일반 관람객과 업계 관계자가 함께 찾는 행사입니다. 그래서 오브제에는 분홍빛 그라데이션으로 몽환적인 매력을 주고, 바탕에는 깊고 무게감 있는 블루를 깔아 친근함과 신뢰감이 균형을 이루도록 했습니다.</p>
@@ -1612,7 +1722,7 @@
   <img draggable="false" decoding="async" class="full" src="images/palace/hands.jpg" srcset="images/palace/hands-s.jpg 1200w, images/palace/hands.jpg 2880w" sizes="100vw" width="2880" height="1920" alt="두 손에 든 조선의 5대 궁궐 브로슈어">
   <section class="case-text palace">
     <p class="case-title">조선의 5대 궁궐</p>
-    <p class="case-kind">브로슈어 / 포트폴리오용 개인 작업</p>
+    <p class="case-kind">브로슈어 / 포트폴리오용 비공식 개인 작업</p>
     <h4>CONCEPT</h4>
     <p>조선 5대 궁궐의 우아함을 오늘의 감각으로 풀어낸 관람 안내 브로슈어입니다. 궁궐 건축을 상징하는 단청의 색채와 전통 문양을 페이지마다 디자인 요소로 적용해 브로슈어 전체가 하나의 톤으로 이어지도록 구성했습니다.</p>
     <p>내용은 관람객의 동선을 따라 흘러갑니다. 맞춤형 투어 코스로 첫걸음을 안내하고, 알고 보면 더 흥미로운 궁궐 이야기와 시선을 사로잡는 궁의 풍경 사진이 차례로 이어집니다. 네 번째 장에서는 왕의 일상과 궁을 움직인 사람들의 이야기로 궁궐의 하루를 들여다보고, 다섯 번째 장에서는 밤에 더 아름답게 빛나는 야간 관람 정보를 소개합니다. 마지막 장에는 관람에 꼭 필요한 FAQ를 담았습니다.</p>
@@ -1647,7 +1757,7 @@
   <img draggable="false" decoding="async" class="full" src="images/chungking/bar.jpg" srcset="images/chungking/bar-s.jpg 1200w, images/chungking/bar.jpg 2388w" sizes="100vw" width="2388" height="1432" alt="영화 중경삼림에서 금발 여인과 경찰 223이 바에 앉아 있는 장면">
   <section class="case-text ck">
     <p class="case-title">중경삼림</p>
-    <p class="case-kind">CD 커버 / 포트폴리오용 개인 작업</p>
+    <p class="case-kind">CD 앨범 커버 / 포트폴리오용 비공식 개인 작업</p>
     <h4>CONCEPT</h4>
     <p>영화 &lt;중경삼림&gt;의 홍콩 밤거리를 물들인 네온의 열기와 그 속 인물들의 고독을, 붉은 계열과 민트색의 강렬한 보색 대비로 풀어냈습니다. 어항 속을 맴도는 금붕어는 같은 자리를 서성이면서도 누군가와 스치기를 기다리는 인물들을 상징하는 오브제로, 화면 전체에 몽환적인 분위기를 더합니다.</p>
     <p>여기에 하프톤 기법을 적용해 90년대 인쇄물 같은 거친 질감을 살리고 레트로한 감성을 완성했습니다. 이 그래픽 언어를 앨범 커버와 CD, 포토카드에 일관되게 적용해 하나의 패키지로 엮었습니다.</p>
@@ -1699,7 +1809,7 @@
   <img draggable="false" decoding="async" class="full" src="images/obsession/banner.jpg" srcset="images/obsession/banner-s.jpg 1200w, images/obsession/banner.jpg 2880w" sizes="100vw" width="2880" height="1286" alt="건물 입구에 세운 외모강박 인포그래픽 배너와 그 앞을 지나가는 사람">
   <section class="case-text ob">
     <p class="case-title">외모강박</p>
-    <p class="case-kind">인포그래픽 / 포트폴리오용 개인 작업</p>
+    <p class="case-kind">인포그래픽 / 포트폴리오용 비공식 개인 작업</p>
     <h4>CONCEPT</h4>
     <p>SNS와 미디어가 조장하는 '외모강박'의 심각성을 알리고 건강한 인식 전환을 촉구하기 위해 기획된 인포그래픽입니다. 신뢰감을 주는 파란색 톤을 바탕으로 핵심 통계를 담은 그래프와 직관적인 픽토그램을 적극 활용하여 복잡한 정보의 가독성을 극대화했습니다. 이를 통해 발생 원인부터 악영향, 해결 방안에 이르는 흐름을 누구나 한눈에 이해하고 문제의식에 깊이 공감할 수 있도록 디자인했습니다.</p>
   </section>
@@ -1763,7 +1873,7 @@
   <img draggable="false" decoding="async" class="full" src="images/sea/books.jpg" srcset="images/sea/books-s.jpg 1200w, images/sea/books.jpg 2880w" sizes="100vw" width="2880" height="1584" alt="남색 천 위에 놓인 노인과 바다 책 두 권과 종이배 인센스 홀더, 마스킹 테이프">
   <section class="case-text sea">
     <p class="case-title">노인과 바다</p>
-    <p class="case-kind">북커버 / 포트폴리오용 개인 작업</p>
+    <p class="case-kind">북커버 / 포트폴리오용 비공식 개인 작업</p>
     <h4>CONCEPT</h4>
     <p>이 북커버는 거대한 청새치를 포획한 후 상어 떼와 맞닥뜨린 노인의 사투를 담았습니다. 핵심은 타이포그래피의 대비입니다. 거대한 자연을 상징하는 '바다'는 두껍고 진한 폰트로, 인간을 상징하는 '노인'은 얇고 유연한 폰트로 디자인했습니다. 이를 통해 "인간은 파멸할지언정 패배하지 않는다"는 불굴의 메시지를 시각적으로 구현했습니다.</p>
   </section>
@@ -1886,7 +1996,7 @@
   <img draggable="false" decoding="async" class="full" src="images/morning/store.jpg" srcset="images/morning/store-s.jpg 1200w, images/morning/store.jpg 2880w" sizes="100vw" width="2880" height="1920" alt="하늘색으로 칠한 모닝글로리 매장 앞모습">
   <section class="case-text mg vines">
     <p class="case-title">모닝글로리</p>
-    <p class="case-kind">브랜드 디자인 / 리브랜딩</p>
+    <p class="case-kind">리브랜딩 / 포트폴리오용 비공식 개인 작업</p>
     <h4>BRAND IDENTITY</h4>
     <ul class="mg-keys"><li><b>#Heritage</b>45년의 유산</li><li><b>#Beginning</b>아침의 시작</li><li><b>#Craft</b>공들여 만든 제품</li></ul>
     <h4>CONCEPT</h4>
@@ -2244,8 +2354,8 @@
       set();
     } },
 
-    // 조선의 5대 궁궐: 손에 든 리플렛을 이리저리 기울여 봐요
-    'joseon-palaces': { hint: '마우스나 손가락을 움직여 리플렛을 기울여 보세요', run: function (kit) {
+    // 조선의 5대 궁궐: 손에 든 브로슈어를 이리저리 기울여 봐요
+    'joseon-palaces': { hint: '마우스나 손가락을 움직여 브로슈어를 기울여 보세요', run: function (kit) {
       var card = document.createElement('div'), shine = document.createElement('div'), to = { x: .5, y: .5 }, now = { x: .5, y: .5 };
       card.className = 'tilt';
       shine.className = 'shine';
@@ -2974,8 +3084,68 @@
     }, function () {});
   });
 
+  // 디자인 탑승 과정: 스크롤한 만큼 비행기가 점선을 따라 날아가요
+  (function () {
+    var air = $('.air'), svg = air.querySelector('svg'), stops = Array.from(air.querySelectorAll('li')), dots = air.querySelectorAll('circle');
+    var lines = svg.querySelectorAll('path'), line = air.querySelector('.air-line'), done = svg.querySelector('mask path'), jet = air.querySelector('.air-plane');
+    var total = 1, marks = [], spot = still ? 1 : 0, moving = false, slim = matchMedia('(max-width: 599px)');
+
+    function lay() {
+      var W = air.clientWidth, H = air.clientHeight, small = slim.matches, d;
+      var p = stops.map(function (li, i) {
+        return small ? { x: i === 1 ? W - 25 : 25, y: li.offsetTop + 22 } : { x: li.offsetLeft + 10, y: 166 - i * 34 };
+      });
+      if (small) {
+        // 휴대폰: 화면 양쪽을 오가며 S자로 내려가요
+        d = 'M' + p[0].x + ' ' + p[0].y + 'C' + [W * .62, p[0].y - 14, W + 34, p[1].y - 40, p[1].x, p[1].y] +
+          'C' + [W * .38, p[1].y + 14, -34, p[2].y - 40, p[2].x, p[2].y] + 'C' + [W * .5, p[2].y + 14, W * .8, p[2].y, W - 30, H - 24];
+      } else {
+        var g = (p[1].x - p[0].x) * .36, k = Math.min(1, W / 900);
+        d = 'M' + p[0].x + ' ' + p[0].y + 'C' + [p[0].x + g, p[0].y - 150 * k, p[1].x - g, p[1].y - 70 * k, p[1].x, p[1].y] + 'S' + [p[2].x - g, p[2].y + 60 * k, p[2].x, p[2].y] + 'S' + [W - g * .6, 40, W - 26, 26];
+      }
+      lines.forEach(function (el) { el.setAttribute('d', d); });
+      total = line.getTotalLength();
+      marks = p.map(function (q, i) {
+        dots[i].setAttribute('cx', q.x); dots[i].setAttribute('cy', q.y);
+        var best = 0, near = Infinity;
+        for (var k = 0; k <= 300; k++) {
+          var o = line.getPointAtLength(total * k / 300), far = Math.hypot(o.x - q.x, o.y - q.y);
+          if (far < near) { near = far; best = k / 300; }
+        }
+        return best;
+      });
+      show();
+    }
+    function show() {
+      var at = total * spot, o = line.getPointAtLength(at), n = line.getPointAtLength(Math.min(at + 2, total)), m = line.getPointAtLength(Math.max(at - 2, 0));
+      jet.setAttribute('transform', 'translate(' + o.x.toFixed(1) + ' ' + o.y.toFixed(1) + ') rotate(' + (Math.atan2(n.y - m.y, n.x - m.x) * 180 / Math.PI).toFixed(1) + ') scale(' + (slim.matches ? .6 : narrow.matches ? .7 : .8) + ')');
+      done.setAttribute('stroke-dasharray', at.toFixed(1) + ' ' + (total + 10).toFixed(1));
+      stops.forEach(function (li, i) {
+        var on = spot >= marks[i] - .004;
+        li.classList.toggle('on', on);
+        dots[i].classList.toggle('on', on);
+      });
+    }
+    function aim() {
+      var box = air.getBoundingClientRect(), run = slim.matches ? box.height + innerHeight * .1 : innerHeight * .5;
+      return Math.max(0, Math.min(1, (innerHeight * .78 - box.top) / run));
+    }
+    function move() {
+      var gap = aim() - spot;
+      spot = Math.abs(gap) < .001 ? spot + gap : spot + gap * .12;
+      show();
+      moving = Math.abs(gap) >= .001;
+      if (moving) requestAnimationFrame(move);
+    }
+    function wake() { if (!still && !moving) { moving = true; requestAnimationFrame(move); } }
+    new ResizeObserver(function () { lay(); wake(); }).observe(air);
+    addEventListener('scroll', wake, { passive: true });
+    new IntersectionObserver(function (seen) { sky.classList.toggle('rest', seen[seen.length - 1].isIntersecting); }, { rootMargin: '-15% 0px -15% 0px' }).observe(air);
+  })();
+
   // 탑승권: 조각을 잡아당기면 절취선이 톡톡 벌어지다가 똑 끊어져요
-  var pass = $('.pass'), stub = $('.stub'), ticket = $('.pass-main'), hint = $('.hint'), grab = null, touched = false;
+  document.querySelectorAll('.pass').forEach(function (pass) {
+  var stub = pass.querySelector('.stub'), ticket = pass.querySelector('.pass-main'), hint = pass.nextElementSibling, grab = null, touched = false;
   function crumbs(count, spot) {
     if (still) return;
     var w = ticket.offsetWidth, h = ticket.offsetHeight;
@@ -3063,6 +3233,9 @@
       }, wait);
     });
   }, { threshold: .8 }).observe(stub);
+  });
+
+  if (still) return;
 
   // 공항 안내판: 글자가 촤르륵 바뀌며 두 문구를 번갈아 보여줘요 (두 문구 모두 12칸)
   var signs = ['NOW BOARDING', 'GATE 01 OPEN'], sign = 0, wheel = 'ABCDEFGHIKLMNOPRSTUVWY0123456789';
@@ -3115,7 +3288,7 @@
 
   // 핑크색과 여권 속지 위를 지날 때는 점선이 검정으로 보여요
   var dark = $('#trail-dark'), clip = $('#on-pink path');
-  var pinks = [$('.pass-main'), $('.cover'), stub, $('footer')].concat(Array.from(arrows));
+  var pinks = [$('footer'), $('.cover')].concat(Array.from(document.querySelectorAll('.pass-main, .stub')), Array.from(arrows));
   function pinkAreas() {
     return pinks.map(function (el) {
       if (el.disabled) return '';
