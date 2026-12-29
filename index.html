@@ -475,7 +475,22 @@
   .detail-card dt:first-child { margin-top: 0; }
   .detail-card dd { margin: 0; font-size: 15px; font-weight: 500; line-height: 1.5; }
   .detail-card .stamp { position: static; display: block; width: 96px; margin: 16px 0 14px auto; opacity: .92; }
-  .detail-turn { display: flex; justify-content: space-between; gap: 20px; max-width: 1180px; margin: clamp(24px, 3vw, 40px) auto 0; padding-top: 16px; border-top: 1px solid var(--line); }
+  .detail-turn { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 1180px; margin: clamp(24px, 3vw, 40px) auto 0; padding-top: clamp(20px, 2.4vw, 32px); border-top: 1px solid var(--line); }
+  /* 이전·다음 작품: 여권에 쓴 사진을 작게 보여줘요 */
+  .detail .detail-turn button { display: flex; align-items: center; gap: clamp(14px, 1.6vw, 22px); text-align: left; }
+  .detail .detail-turn button:last-child { flex-direction: row-reverse; text-align: right; }
+  .turn-photo { flex: none; width: clamp(150px, 17vw, 220px); aspect-ratio: 3 / 2; overflow: hidden; border-radius: 10px; }
+  .turn-photo img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+  .turn-text { display: grid; gap: 2px; font-size: 14px; }
+  .turn-text small { font-size: 13px; color: var(--soft); }
+  .turn-text b { font-size: clamp(17px, 1.5vw, 20px); font-weight: 700; }
+  @media (hover: hover) { .detail-turn button:hover img { transform: scale(1.04); } }
+  @media (max-width: 599px) {
+    .detail-turn { gap: 14px; }
+    .detail .detail-turn button, .detail .detail-turn button:last-child { flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 10px; }
+    .turn-photo { width: 100%; }
+    .turn-text b { font-size: 16px; }
+  }
   /* 작품마다 다른 인터랙션 */
   .play { position: relative; overflow: hidden; border-radius: 10px; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
   .play:focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; }
@@ -1154,7 +1169,7 @@
     .index button { padding: 0 8px; white-space: nowrap; }
   }
   /* 자리가 넉넉하면 작업 이름을 여권 왼쪽에 세로로 두고, 화살표는 여권 아래에 둬요 */
-  @media (min-width: 1100px), (min-width: 600px) and (max-width: 820px) {
+  @media (min-width: 600px) {
     .show { display: grid; grid-template-columns: auto 1fr 1fr; gap: 20px 12px; align-items: center; }
     .pager { display: contents; }
     .desk { grid-area: 1 / 2 / 2 / 4; }
@@ -1168,6 +1183,10 @@
     .index { width: 190px; }
     .index button { font-size: 18px; min-height: 48px; }
     .desk { --w: max(150px, min(480px, (100vw - 2 * var(--edge) - 236px) / 2, (100svh - 180px) * .72)); }
+  }
+  @media (min-width: 821px) and (max-width: 1099px) {
+    .index { width: 146px; }
+    .desk { --w: max(150px, min(480px, (100vw - 2 * var(--edge) - 190px) / 2, (100svh - 180px) * .72)); }
   }
   @media (min-width: 600px) and (max-width: 820px) {
     .index { width: 140px; }
@@ -3015,7 +3034,16 @@
     card.append(work.info.querySelector('.stamp').cloneNode(true), work.info.querySelector('.code').cloneNode(true));
     document.querySelectorAll('.detail-turn button').forEach(function (b, side) {
       var to = works[i + (side ? 1 : -1)];
-      b.textContent = to ? (side ? to.title + ' →' : '← ' + to.title) : '';
+      b.replaceChildren();
+      if (to) {
+        var pic = to.shot.querySelector('img').cloneNode(), frame = document.createElement('span'), text = document.createElement('span');
+        pic.alt = '';
+        frame.className = 'turn-photo';
+        frame.append(pic);
+        text.className = 'turn-text';
+        [['small', side ? '다음 작품 →' : '← 이전 작품'], ['b', to.title], ['span', to.info.querySelector('.name span').textContent]].forEach(function (p) { var el = document.createElement(p[0]); el.textContent = p[1]; text.append(el); });
+        b.append(frame, text);
+      }
       b.style.visibility = to ? '' : 'hidden';
     });
     document.title = work.title + ' | yeon';
