@@ -180,9 +180,7 @@
   /* 도구: 이름만 한 줄로 */
   .kit { align-items: baseline; padding: 22px 0; }
   .kit ul { display: flex; flex-wrap: wrap; gap: 6px clamp(22px, 3vw, 44px); font-family: var(--wide); font-weight: 500; font-size: clamp(18px, 1.8vw, 24px); line-height: 1.4; }
-  .letter > div + div { margin-top: 32px; }
-  .letter h4 { font-weight: 700; font-size: 17px; line-height: 1.6; letter-spacing: -.02em; }
-  .letter p { margin-top: 8px; line-height: 1.9; }
+  .letter p { line-height: 1.9; }
   .print-works { display: none; }
   @media (max-width: 820px) {
     .who { grid-template-columns: 1fr; gap: 18px; }
@@ -191,7 +189,6 @@
     .who + .stub .barcode { flex: 1; max-width: 150px; height: 40px; }
     .cv { grid-template-columns: 1fr; font-size: 14px; }
     .cv h3 { font-size: 16px; }
-    .letter h4 { font-size: 15px; }
     .cv-rows > li { grid-template-columns: 1fr; }
   }
 
@@ -1204,14 +1201,12 @@
     .first-cv { margin-top: 6mm; }
     .cv { display: block; position: relative; padding: 4mm 0 5mm; font-size: 9.5pt; }
     .cv h3 { position: absolute; left: 0; top: 4mm; width: 34mm; font-size: 10.5pt; }
-    .cv-rows, .letter, .kit ul { margin-left: 38mm; }
+    .cv-rows, .letter p, .kit ul { margin-left: 38mm; }
     .kit { padding: 1.5mm 0; }
     .kit h3 { top: 1.5mm; }
     .kit ul { gap: 0 8mm; font-size: 10.5pt; line-height: 1.6; }
-    .letter > div { break-inside: avoid; }
-    .letter > div + div { margin-top: 4mm; }
-    .letter h4 { font-size: 10pt; }
-    .letter p { margin-top: 1mm; line-height: 1.65; }
+    .letter { break-inside: avoid; }
+    .letter p { line-height: 1.65; }
     .cv-rows > li { grid-template-columns: 34mm 1fr; gap: 0 4mm; break-inside: avoid; }
     .cv-rows > li + li { margin-top: 3mm; }
     main { padding: 0; margin: 0; }
@@ -1347,14 +1342,6 @@
           <li><span class="cv-key">2022.04 – 2022.06</span><div><b>디자인 멘토링 ‘디펙트(Design Effect)’</b><p>아이디어 발상부터 시각화까지 학습, 좋아하는 제품을 주제로 포스터 제작</p></div></li>
         </ul>
       </div>
-      <div class="cv">
-        <h3>자기소개서</h3>
-        <div class="letter">
-          <div><h4>익숙한 것도 여행하듯 다시 봅니다</h4><p>저는 당연하게 지나치는 장면에서 질문을 찾는 편입니다. 산업디자인을 전공할 때, 완성도 높은 작품이 발표자료 때문에 제대로 평가받지 못하고 묻히는 경우를 보았습니다. 아무리 좋은 결과물도 보여주는 방향이 어긋나면 장점이 가려진다는 것을 그때 알았습니다. 이 생각은 빈티지 의류 온라인샵에서 확신으로 바뀌었습니다. 같은 옷도 사진을 다시 찍자 고객 반응이 달라졌습니다. 그래서 시각디자인을 진로로 정했습니다. 대상의 구조와 맥락을 먼저 이해하는 산업디자인의 시선은 지금도 저의 출발점입니다.</p></div>
-          <div><h4>로고 하나를 웹사이트까지 이어 갔습니다</h4><p>어릴 때 모닝글로리는 줄공책과 필기구를 구경하러 가는 것만으로 즐거운 곳이었습니다. 그 익숙한 브랜드를 다시 보고 싶어 리브랜딩 대상으로 골랐습니다. 로고 시안을 여러 개 만들고, 신뢰감과 손글씨의 느낌이 가장 잘 대비되는 안을 골랐습니다. morning은 단정한 고딕체로, glory는 첫 문장을 쓰는 순간을 닮은 필기체로 표현했습니다. 이 대비를 간판과 유니폼, 배송 차량에 적용했습니다. 브랜드 소개 사이트는 Figma로 시안을 만들고 Claude Code로 구현해, 로고에서 시작한 작업을 화면까지 이어 갔습니다. PDF 포트폴리오만으로는 제 생각을 전하기 어려워 자기소개 사이트도 공항 탑승 콘셉트로 직접 만들었습니다. 탑승권을 잡아당기는 인터랙션처럼 공항에서 실제로 만지는 물건을 화면 위로 옮겼습니다.</p></div>
-          <div><h4>가장 잘 보이는 방식을 찾겠습니다</h4><p>입사하면 브랜드가 누구에게 무엇을 전하려는지 이해하는 일부터 시작하겠습니다. BAPE 포스터를 만들 때 기존 광고부터 모아 특징을 찾았듯, 충분히 살펴본 뒤 방향을 정하겠습니다. 4인 팀 과제 CORAL에서 디자인 방향을 담당한 경험을 살려 팀과 기준을 맞추고, 브랜드 아이덴티티와 편집물, 온라인 콘텐츠에서 보는 사람에게 제대로 닿는 디자인을 만들겠습니다.</p></div>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -1401,6 +1388,24 @@
       <div class="cv kit">
         <h3>AI</h3>
         <ul><li>Claude Code</li><li>Higgsfield</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="inner">
+      <h2>자기소개서</h2>
+      <div class="cv letter">
+        <h3>익숙한 것도 여행하듯 다시 봅니다</h3>
+        <p>저는 당연하게 지나치는 장면에서 질문을 찾는 편입니다. 산업디자인을 전공할 때, 완성도 높은 작품이 발표자료 때문에 제대로 평가받지 못하고 묻히는 경우를 보았습니다. 아무리 좋은 결과물도 보여주는 방향이 어긋나면 장점이 가려진다는 것을 그때 알았습니다. 이 생각은 빈티지 의류 온라인샵에서 확신으로 바뀌었습니다. 같은 옷도 사진을 다시 찍자 고객 반응이 달라졌습니다. 그래서 시각디자인을 진로로 정했습니다. 대상의 구조와 맥락을 먼저 이해하는 산업디자인의 시선은 지금도 저의 출발점입니다.</p>
+      </div>
+      <div class="cv letter">
+        <h3>로고 하나를 웹사이트까지 이어 갔습니다</h3>
+        <p>어릴 때 모닝글로리는 줄공책과 필기구를 구경하러 가는 것만으로 즐거운 곳이었습니다. 그 익숙한 브랜드를 다시 보고 싶어 리브랜딩 대상으로 골랐습니다. 로고 시안을 여러 개 만들고, 신뢰감과 손글씨의 느낌이 가장 잘 대비되는 안을 골랐습니다. morning은 단정한 고딕체로, glory는 첫 문장을 쓰는 순간을 닮은 필기체로 표현했습니다. 이 대비를 간판과 유니폼, 배송 차량에 적용했습니다. 브랜드 소개 사이트는 Figma로 시안을 만들고 Claude Code로 구현해, 로고에서 시작한 작업을 화면까지 이어 갔습니다. PDF 포트폴리오만으로는 제 생각을 전하기 어려워 자기소개 사이트도 공항 탑승 콘셉트로 직접 만들었습니다. 탑승권을 잡아당기는 인터랙션처럼 공항에서 실제로 만지는 물건을 화면 위로 옮겼습니다.</p>
+      </div>
+      <div class="cv letter">
+        <h3>가장 잘 보이는 방식을 찾겠습니다</h3>
+        <p>입사하면 브랜드가 누구에게 무엇을 전하려는지 이해하는 일부터 시작하겠습니다. BAPE 포스터를 만들 때 기존 광고부터 모아 특징을 찾았듯, 충분히 살펴본 뒤 방향을 정하겠습니다. 4인 팀 과제 CORAL에서 디자인 방향을 담당한 경험을 살려 팀과 기준을 맞추고, 브랜드 아이덴티티와 편집물, 온라인 콘텐츠에서 보는 사람에게 제대로 닿는 디자인을 만들겠습니다.</p>
       </div>
     </div>
   </section>
