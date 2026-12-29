@@ -815,6 +815,17 @@
   .mg-goods figure { margin: 0; }
   .mg-goods figcaption { margin-top: 14px; text-align: center; color: #4a4f55; font-size: 14px; }
   .case-mg.end { padding-bottom: 0; }
+  /* 웹사이트: 화면 세 장과 바로 가기 */
+  .case-mg.web { background: #e7f3ff; text-align: center; }
+  .case-mg.web .mg-solo { max-width: 1080px; }
+  .case-mg.web .mg-goods { margin-top: clamp(14px, 3vw, 48px); }
+  .case-mg.web img { border-radius: clamp(6px, .8vw, 12px); }
+  .case-mg.web .mg-say { margin-top: clamp(32px, 4vw, 60px); text-align: center; }
+  .mg-visit { display: inline-block; margin-top: 22px; padding: 12px 28px; border-radius: 99px; background: #303434; color: #fff; font: 700 15px/1.5 var(--body); text-decoration: none; }
+  .mg-visit:focus-visible { outline: 3px solid #1f6b93; outline-offset: 3px; }
+  @media (hover: hover) { .mg-visit:hover { background: #1f6b93; } }
+  .case-mg .mg-pc { margin-top: 12px; color: #4a4f55; font-size: 13px; }
+  @media (max-width: 599px) { .case-mg.web .mg-goods { grid-template-columns: 1fr; gap: 20px; } }
   @media (min-width: 821px) { .case-text.mg p:not([class^="case-"]), .case-mg .mg-say { text-align: justify; } }
   /* 놀이: 다이어리에 글을 쓰는 만큼 나팔꽃 줄기가 자라고, 다 자라면 꽃이 피어요 */
   .case-write { background: #cbe6f5; color: #303434; padding: clamp(52px, 4.6vw, 80px) var(--edge); text-align: center; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
@@ -2086,6 +2097,17 @@
     </div>
   </section>
   <img draggable="false" decoding="async" loading="lazy" class="full" src="images/morning/staff.jpg" srcset="images/morning/staff-s.jpg 1200w, images/morning/staff.jpg 2880w" sizes="100vw" width="2880" height="1607" alt="하늘색 유니폼을 입고 매장에서 노트를 정리하는 직원">
+  <section class="case-mg web">
+    <h4>WEB DESIGN</h4>
+    <img draggable="false" decoding="async" loading="lazy" class="mg-solo" src="images/morning/web-main.jpg" srcset="images/morning/web-main-s.jpg 1200w, images/morning/web-main.jpg 2400w" sizes="(max-width: 1160px) 92vw, 1080px" width="2400" height="1240" alt="하늘색 다이어리와 검은색 스프링 노트가 놓인 모닝글로리 웹사이트 첫 화면">
+    <div class="mg-goods">
+      <figure><img draggable="false" decoding="async" loading="lazy" src="images/morning/web-calendar.jpg" width="1400" height="690" alt="탁상 캘린더를 소개하는 웹사이트 메인 화면"><figcaption>Main</figcaption></figure>
+      <figure><img draggable="false" decoding="async" loading="lazy" src="images/morning/web-story.jpg" width="1400" height="690" alt="하늘색 매장 사진으로 시작하는 웹사이트 브랜드 스토리 화면"><figcaption>Brand Story</figcaption></figure>
+    </div>
+    <p class="mg-say">Figma로 시안을 만들고 Claude Code로 구현한 브랜드 사이트입니다.</p>
+    <a class="mg-visit" href="https://yyeoon.github.io/morning-glory/" target="_blank" rel="noopener">사이트 열어 보기 ↗</a>
+    <p class="mg-pc">PC 화면에 맞춰 만들었어요</p>
+  </section>
   <section class="case-mg end">
     <h4>APP DESIGN</h4>
   </section>
